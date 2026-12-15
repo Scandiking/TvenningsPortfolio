@@ -1,143 +1,142 @@
 import React from 'react';
-import Card from '../components/Card';
-import Button from '../components/Button';
-import {Link, useNavigate} from 'react-router-dom';
-import {Image} from "@heroui/image";
-import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import PortraitCard from '../components/PortraitCard';
 
-const duck = `${process.env.PUBLIC_URL}/images/LinkedInBanner3.webp`;
+const images = `${process.env.PUBLIC_URL}/images`;
 
 // Utvalgte prosjekter — vist først for å lede med det sterkeste arbeidet.
 const featured = [
     {
         title: "Defang",
         to: "/projects/defang",
-        description: "Android-launcher som legger inn en bevisst pause før du åpner apper som Instagram og TikTok — intensjonsspørsmål, nedtelling og øktgrense før scrollingen.",
+        image: `${images}/Defang/screenshots/home_clock_dark.webp`,
+        alt: "Hjemskjermen i Defang med klokke og en kort opplysning",
+        tags: "Kotlin · Android · Publisert på F-Droid",
+        description: "Android-launcher som legger inn en bevisst pause før du åpner apper som Instagram og TikTok.",
     },
     {
-        title: "Dataanalyse: boligpriser i California (PySpark)",
+        title: "Meløyvær",
+        to: "https://meloyvar.vercel.app",
+        external: true,
+        image: `${images}/Meloyvar/forside.webp`,
+        alt: "Meløyvær med temperatur, vind og timevarsel for Ørnes",
+        tags: "TypeScript · I drift",
+        description: "Vær- og tidevannsapp med timevarsel, vind og tidevannsnivåer.",
+    },
+    {
+        title: "Boligpriser i California",
         to: "/projects/boligpriser",
-        description: "Distribuert datapipeline i PySpark som rydder i, analyserer og finner prisregioner i boligdata for 20 640 områder i California. Samme kode skalerer til millioner av rader.",
+        image: `${images}/Boligpriser/04_geographic_price_clusters.webp`,
+        alt: "Kart over California delt inn i prisregioner",
+        tags: "Python · PySpark · pytest",
+        description: "Distribuert datapipeline som rydder i og analyserer boligdata for 20 640 områder, og finner prisregioner.",
     },
     {
-        title: "Business Intelligence & datavarehus",
-        to: "/emner/bid3000",
-        description: "BI-dashboard bygget på et datavarehus: KPI-er, fortjeneste-, kanselerings- og RFM-basert kundesegmentanalyse.",
+        title: "Sjå",
+        to: "/projects/sjaa",
+        image: `${images}/Sjaa/hovedvindu.webp`,
+        alt: "Hovedvinduet i videospilleren Sjå",
+        tags: "Python · PyQt6 · mpv",
+        description: "Lett videospiller for Windows med tastaturstyring, forhåndsbilder på tidslinjen og gode undertekstverktøy.",
     },
 ];
 
-// Emner i best-først rekkefølge: mest avanserte og anvendte fag øverst,
-// innføringsfag nederst, og fag som ennå ikke har egen side helt til slutt.
-const courses = [
-    { to: "/emner/ai3000r", title: "Artificial Intelligence for Business Applications", description: "Kurset fokuserer på KI's innflytelse på organisasjoner og samfunnet generelt. Bli kjenmt med prinsipper og metoder som trengs for å utvikle smarte KI data-avhengige løsninger. Varierte metoder i maskinlæring og dyplæring, så vel som data-mining." },
-    { to: "/emner/bid3000", title: "Business Intelligence og datavarehus", description: "Også kalt forretningsanalyse på norsk. Innsamling og analyse av data for å forbedre kvaliteten på beslutninger. Et datavarehus er en database hvor data er hentet fra andre systemer og klartgjort for analyse i stedet for transaksjoner. Bygger på Database 1." },
-    { to: "/emner/app2000", title: "Applikasjonsutvikling for web", description: "Utvikling av webapplikasjoner (som denne siden). Emnet innbefatter alle deler, tjener og klient. Bygger på Web og HCI (WEB1100), Grunnleggende programmering 1 (PRG1000) og Database 1 (DAT1000)." },
-    { to: "/emner/sik2000", title: "Informasjonssikkerhet", description: "Innføring i relevant lovverk og standarder for informasjonssikkerhet. Læren om trusler mot informasjonssikkerhet i virksomheter og samfunnet generelt. Sårbarhets- og risikoanalyse." },
-    { to: "/emner/mob3000", title: "Applikasjonsutvikling for mobile enheter", description: "Praktisk erfaring med utvikling av applikasjoner for mobile enheter. Android Studio, Kotlin." },
-    { to: "/emner/sel3000r", title: "Selvstudie IT og informasjonssystemer", description: "Fordypning og spesialisering i selvvalgt tema innenfor bachelorstudiet. Tema skal avtales med og godkjennes av oppnevnt veileder. Jeg valgte temaet 'enshittification'." },
-    { to: "/emner/obj2100", title: "Objektorientert programmering 2", description: "Objektorientert programmering gjennom større applikasjoner. Strømmer, tråder, asynkron prosessering." },
-    { to: "/emner/obj2000", title: "Objektorientert programmering 1", description: "Innføring i objektorientert programmering. Grafiske brukergrensesnitt med objektorientert språk. BYgger på Grunnleggende programmering 1 og Grunnleggende programmering 2." },
-    { to: "/emner/dat2000", title: "Database 2", description: "Avansert kurs. Administrasjon og drift av databasesystemer. Bygger på Database 1 (DAT1000)." },
-    { to: "/emner/prg1100", title: "Grunnleggende programmering 2", description: "Videreføring av temaer fra Grunnleggende programmering 1, men mer robuste applikasjoner. Algoritmer, datastrukturer, filhåndtering og databasetilgang." },
-    { to: "/emner/sys1000", title: "Systemutvikling", description: "Gruppefag som går parallelt med PRO1000. Vi skal lage et system på bestilling fra kunde. Dette inkluderer å lage use cases, dataflytdiagrammer og data dictionaries og testregimer ut i fra kundens ønsker og behov." },
-    { to: "/emner/pro1000", title: "Praktisk prosjektarbeid", description: "Gruppefag som går parallelt med SYS1000 hvor vi som gruppe tar for oss det organisatoriske innen systemutvikling, inkludert gruppemøtereferater og kunderunde." },
-    { to: "/emner/met1020", title: "Samfunnsvitenskapelig metode", description: "Innføring i innsamling, bearbeidelse og tolkning av data." },
-    { to: "/emner/web1100", title: "Webutvikling og HCI", description: "Grunnleggende om HTML og inline- og stylesheet-CSS, men også menneske-maskin-interaksjon og tilgjengelighet (accessibility)." },
-    { to: "/emner/dat1000", title: "Database 1", description: "Enkel innføring i database hvor vi tar for oss entiteter og relasjonstyper og oppretter databaser, populerer tabeller og utfører enkle spørringer." },
-    { to: "/emner/prg1000", title: "Grunnleggende programmering 1", description: "Emnet tar for seg strukturert programmering gjennom praktisk utvikling av enkle prosedurale programmer." },
-    { to: "/emner/inf1000", title: "Digital forretningsforståelse", description: "Fag som fokuserer på IT i forretningsverdenen og hvilken rolle IT spiller i den for å fremme drift og produksjon." },
-    { to: "/emner/orl1000", title: "Organisering og ledelse", description: "Sentrale organisasjonsmessige fenomener. Verdiskaping, organisasjonsstruktur, -kultur og -identitet, beslutningstaking, ledelse av organisasjoner" },
-    { to: "/emner/esb1000", title: "Etikk og samfunnsansvar", description: "Grunnleggende innføring i etikk, etiske problemstillinger og dilemmaer med relevans for næringslivet. FN's bærekraftsmål. Samspill mellom økonomi, samfunn og miljø." },
-    { to: "/emner/sss3000r", title: "IoT-teknologi og Mikrokontrollere i Smarte Systemer", description: "Kurs i IoT hvor man lærer å designe og bygge skalerbare IoT-løsninger med webteknologier, API-er og skybasert datautveksling – med fokus på både teknisk arkitektur og samfunnsmessige utfordringer som sikkerhet og personvern" },
-    { to: "/emner/inf2020", title: "Operativsystemer", description: "Grunnleggende kurs i Windows/Linux: lærer prosess- og minnehåndtering, filsystemer, nettverk og maskinvare – praktiske ferdigheter for å forstå og jobbe med moderne operativsystemer." },
-];
+const primaryLink = "px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity";
+const secondaryLink = "px-5 py-2.5 rounded-full border border-primary text-primary font-medium hover:bg-content2 transition-colors";
 
 function Home() {
-    const navigate = useNavigate();
+    const reduceMotion = useReducedMotion();
 
-    const goToOmMeg = () => navigate('/om-meg');
-    const goToProjects = () => navigate('/projects');
-
+    // Glir inn nedenfra, litt etter hverandre. Av for dem som har valgt redusert bevegelse.
+    const enter = (delay) => ({
+        initial: reduceMotion ? false : { opacity: 0, y: 24 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.6, ease: 'easeOut', delay },
+    });
 
     return (
         <div className="container mx-auto px-4 py-8">
-            {/* Hero Section */}
-
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, ease: 'easeOut' }}
-                    className="bg-content1 rounded-xl p-5 mb-6 shadow-sm"
-                >
-
-                    <h1 className="text-3xl font-medium text-foreground mb-4">Velkommen til min portfolio</h1>
-
-                    <div className="flex justify-center">
-                        <Image
-                            loading="eager"
-                            radius="sm"
-                            alt="A 3D render of a desktop with a laptop, a rubber duck, a cup of coffee and a slate that seems like a phone"
-                            src={duck}
-                            className="w-full max-w-3xl"
-                        />
-                    </div>
-
-
-                    <p className="font-body text-default-500 mb-6 mt-4">Jeg er utdannet innen IT og informasjonssystemer ved Universitetet i Sørøst-Norge. Denne siden fungerer som en presentasjon av det jeg gjorde på studieprogrammet, delt inn etter fag. Der det er relevant har jeg også lagt inn link til GitHub-repoer.</p>
-
-                    <div className="flex flex-wrap gap-4">
-                        <Button onClick={goToOmMeg} variant="primary">Om meg</Button>
-                        <Button onClick={goToProjects} variant="secondary">Se prosjekter</Button>
-                        <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer">
-                            <Button variant="secondary">GitHub</Button>
-                        </a>
-                    </div>
+            <header className="bg-content1 rounded-xl shadow-sm p-6 md:p-10 mb-10 flex flex-col md:flex-row items-center gap-8">
+                <motion.div {...enter(0)} className="shrink-0">
+                    <PortraitCard
+                        src={`${images}/om-meg/portrett.jpg`}
+                        alt="Portrett av Kristian Martin Tvenning"
+                        name="Kristian Martin Tvenning"
+                        title="Systemutvikler"
+                    />
                 </motion.div>
+                <div className="text-center md:text-left">
+                    <motion.p {...enter(0.1)} className="text-primary font-medium mb-2">Åpen for jobb</motion.p>
+                    <motion.h1 {...enter(0.2)} className="text-4xl md:text-5xl font-bold font-heading text-foreground mb-2">
+                        Kristian Martin Tvenning
+                    </motion.h1>
+                    <motion.p {...enter(0.3)} className="text-2xl text-default-600 mb-4">Systemutvikler</motion.p>
+                    <motion.p {...enter(0.4)} className="font-body text-default-500 max-w-2xl mb-6">
+                        Jeg bygger og slipper egne applikasjoner: en Android-launcher på F-Droid, en vær- og tidevannsapp i drift og en testet datapipeline i PySpark. Bachelor i IT og informasjonssystemer fra Universitetet i Sørøst-Norge.
+                    </motion.p>
+                    <motion.div {...enter(0.5)} className="flex flex-wrap justify-center md:justify-start gap-3">
+                        <a href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773" target="_blank" rel="noopener noreferrer" className={primaryLink}>
+                            Kontakt meg på LinkedIn
+                        </a>
+                        <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
+                        <Link to="/om-meg" className={secondaryLink}>Om meg</Link>
+                    </motion.div>
+                </div>
+            </header>
 
-
-            {/* Utvalgte prosjekter — ledende arbeid vises først */}
             <section className="mb-10">
                 <div className="flex items-baseline justify-between mb-4">
                     <h2 className="text-2xl font-medium text-foreground">Utvalgte prosjekter</h2>
                     <Link to="/projects" className="text-sm text-primary hover:underline">Alle prosjekter →</Link>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    {featured.map((p) => {
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {featured.map((p, i) => {
                         const inner = (
-                            <div className="bg-content1 rounded-xl h-full shadow-sm transition-shadow duration-200 hover:shadow-lg">
-                                <div className="p-6 h-full flex flex-col gap-3">
-                                    <h3 className="text-xl font-semibold text-foreground">{p.title}</h3>
+                            <div className="group bg-content1 rounded-xl h-full overflow-hidden shadow-sm transition-shadow duration-200 hover:shadow-xl">
+                                <div className="h-64 overflow-hidden bg-content2">
+                                    <img
+                                        src={p.image}
+                                        alt={p.alt}
+                                        className="w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                                    />
+                                </div>
+                                <div className="p-6">
+                                    <h3 className="text-xl font-semibold text-foreground mb-1">{p.title}</h3>
+                                    <p className="text-xs font-medium text-primary mb-2">{p.tags}</p>
                                     <p className="text-default-500 text-sm">{p.description}</p>
                                 </div>
                             </div>
                         );
-                        return p.external ? (
-                            <a key={p.to} href={p.to} target="_blank" rel="noopener noreferrer" className="block h-full">
-                                {inner}
-                            </a>
-                        ) : (
-                            <Link key={p.to} to={p.to} className="block h-full">
-                                {inner}
-                            </Link>
+                        return (
+                            <motion.div
+                                key={p.to}
+                                initial={reduceMotion ? false : { opacity: 0, y: 32 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, amount: 0.2 }}
+                                transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 2) * 0.1 }}
+                            >
+                                {p.external ? (
+                                    <a href={p.to} target="_blank" rel="noopener noreferrer" className="block h-full">{inner}</a>
+                                ) : (
+                                    <Link to={p.to} className="block h-full">{inner}</Link>
+                                )}
+                            </motion.div>
                         );
                     })}
                 </div>
             </section>
 
-
-            {/* Emner */}
-            <h2 className="text-2xl font-medium text-foreground mb-4">Emner</h2>
-            <div className="course-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {courses.map((c) => (
-                    <Link key={c.to} to={c.to}>
-                        <div className="block hover:shadow-lg transition-shadow rounded-lg">
-                            <Card title={c.title} description={c.description} />
-                        </div>
-                    </Link>
-                ))}
-            </div>
+            <section className="bg-content1 rounded-xl shadow-sm p-6">
+                <h2 className="text-2xl font-medium text-foreground mb-2">Studiet</h2>
+                <p className="font-body text-default-500 mb-4">
+                    Systemutvikling, programmering, databaser, informasjonssikkerhet, maskinlæring og{" "}
+                    <Link to="/emner/bid3000" className="text-primary underline underline-offset-2">Business Intelligence</Link>.
+                    Emnesidene viser arbeidskrav, eksamener og prosjekter.
+                </p>
+                <Link to="/emner" className="text-primary font-medium hover:underline">Se alle emner →</Link>
+            </section>
         </div>
     );
 }
