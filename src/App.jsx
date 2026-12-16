@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
+import { Route, Link, Navigate, useLocation } from 'react-router-dom';
 import { HashRouter as Router } from 'react-router-dom';
 import { MathJaxContext } from 'better-react-mathjax';
 import { MotionConfig } from 'framer-motion';
@@ -31,6 +31,9 @@ import Sjaa from './pages/Sjaa';
 import Personvern from './pages/Personvern';
 import NotFound from './pages/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
+import CommandMenu from './components/CommandMenu';
+import TransitionRoutes from './components/TransitionRoutes';
+import { useBackToClose, useSwipeToClose } from './hooks/useOverlay';
 
 import {ThemeProvider} from "./context/ThemeProvider";
 import ThemeSwitcher from "./components/ThemeSwitcher";
@@ -48,6 +51,10 @@ function AppContent() {
 
 
   const [openSemester, setOpenSemester] = useState(null);
+
+  const closeDrawer = () => { if (isOpen) onOpenChange(); };
+  useBackToClose(isOpen, closeDrawer);
+  const drawerSwipe = useSwipeToClose(closeDrawer, 'left');
 
   const semesterData = [
     {
@@ -111,6 +118,25 @@ function AppContent() {
     },
   ]
 
+  // Hurtigmenyen. Emner uten egen side er utelatt.
+  const withoutPage = ["int3002", "sss3000r", "inf2020"];
+  const courses = new Map(semesterData.flatMap((s) => s.courses)
+      .filter((c) => !withoutPage.includes(c.id))
+      .map((c) => [c.path, { path: c.path, label: `${c.id.toUpperCase()} ${c.title}` }]));
+  const commands = [
+    { path: "/", label: "Hjem" },
+    { path: "/om-meg", label: "Om meg" },
+    { path: "/projects", label: "Prosjekter" },
+    { path: "/projects/defang", label: "Defang" },
+    { path: "/projects/boligpriser", label: "Boligpriser i California" },
+    { path: "/projects/sjaa", label: "Sjå" },
+    { path: "/emner", label: "Emner" },
+    ...courses.values(),
+    { path: "/personvern", label: "Personvern" },
+    { href: "https://github.com/Scandiking", label: "GitHub (ny fane)" },
+    { href: "https://www.linkedin.com/in/kristian-martin-tvenning-77475773", label: "LinkedIn (ny fane)" },
+  ];
+
   // Fanetittel per rute. Emnesider hentes fra semesterData, resten fra pageTitles.
   useEffect(() => {
     const pageTitles = {
@@ -154,7 +180,7 @@ function AppContent() {
                   <DrawerHeader className="flex flex-col gap-1">
                     <h2 className="text-2xl font-bold font-heading">Meny</h2>
                   </DrawerHeader>
-                  <DrawerBody className="overflow-y-auto">
+                  <DrawerBody className="overflow-y-auto" {...drawerSwipe}>
                     <div className="flex flex-col space-y-4">
                       <Link
                           to="/"
@@ -246,7 +272,7 @@ function AppContent() {
                   color="bg-content1"
                   onPress={onOpen}
                   isIconOnly
-                  className="p-0.5 bg-content2 hover:bg-content4 dark:bg-content2 dark:hover:bg-content3"
+                  className="hit-slop overflow-visible p-0.5 bg-content2 hover:bg-content4 dark:bg-content2 dark:hover:bg-content3"
                   aria-label="Åpne meny"
               >
                 <svg
@@ -276,7 +302,8 @@ function AppContent() {
               </Link>
             </div>
 
-            <div className="w-1/3 flex justify-end">
+            <div className="w-1/3 flex justify-end items-center gap-3">
+              <CommandMenu items={commands} />
               <ThemeSwitcher/>
             </div>
           </div>
@@ -284,7 +311,7 @@ function AppContent() {
 
         <main>
         <ErrorBoundary>
-        <Routes>
+        <TransitionRoutes>
           <Route path="/" element={<Home />} />
           <Route path="/om-meg" element={<OmMeg />} />
           <Route path="/emner" element={<Emner />} />
@@ -315,14 +342,14 @@ function AppContent() {
           <Route path="/contact" element={<Navigate to="/om-meg" replace />} />
           <Route path="/about" element={<Navigate to="/om-meg" replace />} />
           <Route path="*" element={<NotFound />} />
-        </Routes>
+        </TransitionRoutes>
         </ErrorBoundary>
         </main>
 
         <footer className="border-t border-divider mt-8 py-6 px-4">
           <div className="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-default-500">
             <span>© {new Date().getFullYear()} Kristian Martin Tvenning</span>
-            <Link to="/personvern" className="hover:text-foreground underline">Personvern</Link>
+            <Link to="/personvern" className="hit-slop hover:text-foreground underline">Personvern</Link>
           </div>
         </footer>
 

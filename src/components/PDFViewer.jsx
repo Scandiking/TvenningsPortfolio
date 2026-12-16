@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import Skeleton from './Skeleton';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL}/pdf-worker.js`;
 
@@ -72,7 +73,7 @@ export function PDFViewer({ src, title = '' }) {
                     onLoadSuccess={onLoadSuccess}
                     onLoadError={onLoadError}
                     loading={
-                        <div className="p-10 text-default-500 text-sm text-center">Laster PDF…</div>
+                        <Skeleton label="Laster PDF" />
                     }
                     error={
                         <div className="p-10 text-sm text-center">

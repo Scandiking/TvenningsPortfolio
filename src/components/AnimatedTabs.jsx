@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Tabs, Tab } from '@heroui/tabs';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 
 /**
  * Drop-in replacement for <div className="flex w-full flex-col"><Tabs>...</Tabs></div>.
@@ -54,18 +54,15 @@ function AnimatedTabs({ children, defaultSelectedKey, ...tabsProps }) {
                     <Tab key={getKey(tab)} title={tab.props.title} />
                 ))}
             </Tabs>
-            <AnimatePresence mode="wait">
                 <motion.div
                     key={selected}
                     className="mt-4"
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
                     transition={{ duration: 0.2, ease: 'easeOut' }}
                 >
                     {activeTab?.props?.children}
                 </motion.div>
-            </AnimatePresence>
         </div>
     );
 }

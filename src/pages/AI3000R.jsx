@@ -1,5 +1,7 @@
+import useNotebook from '../hooks/useNotebook';
+import Skeleton from '../components/Skeleton';
 import GradeBadge from '../components/GradeBadge';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Tabs, Tab } from "@heroui/tabs";
 import AnimatedPage from '../components/AnimatedPage';
@@ -13,29 +15,10 @@ import NotebookViewer from "../components/NotebookViewer";
 
 const AI3000R = () => {
     const navigate = useNavigate();
-    const [notebook, setNotebook] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const { notebook, loading, error } = useNotebook(`${process.env.PUBLIC_URL}/notebooks/AI3000R/NY-Housing-Prices_Machine_Learning_Model.ipynb`,
+        'Fikk ikke kontakt med serveren. Sjekk nettforbindelsen og prøv igjen.');
 
-    useEffect(() => {
-        const url = `${process.env.PUBLIC_URL}/notebooks/AI3000R/NY-Housing-Prices_Machine_Learning_Model.ipynb`;
 
-        fetch(url)
-            .then(res => {
-                if (!res.ok) throw new Error(`Fant ikke notebook-fila (HTTP ${res.status}).`);
-                return res.json();
-            })
-            .then(data => {
-                if (!data.cells) throw new Error('Notebook-fila har ugyldig format og kan ikke vises.');
-                setNotebook(data);
-            })
-            .catch(err => setError(
-                err instanceof TypeError
-                    ? 'Fikk ikke kontakt med serveren. Sjekk nettforbindelsen og prøv igjen.'
-                    : err.message
-            ))
-            .finally(() => setLoading(false));
-    }, []);
 
 
     return (
@@ -69,7 +52,7 @@ const AI3000R = () => {
 
 
 
-                                {loading && <p>Laster notebook …</p>}
+                                {loading && <Skeleton label="Laster notebook" />}
                                 {error && (
                                     <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
                                         <p className="font-bold">Kunne ikke vise notebooken</p>

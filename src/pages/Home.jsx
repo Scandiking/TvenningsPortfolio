@@ -13,6 +13,7 @@ const featured = [
         title: "Defang",
         to: "/projects/defang",
         image: `${images}/cards/defang.webp`,
+        placeholder: "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAkAAoBCJaQAA1Yyd9Z65AAA/vqWN7gS1xYWO8eO1Q3P3PyynAAAAAA=",
         alt: "Tre skjermer fra Defang: hjemskjerm med klokke, pause før åpning og regnestykke",
         tags: "Kotlin, Android, publisert på F-Droid",
         description: "Android-launcher som legger inn en bevisst pause før du åpner apper som Instagram og TikTok.",
@@ -22,6 +23,7 @@ const featured = [
         to: "https://meloyvar.vercel.app",
         external: true,
         image: `${images}/cards/meloyvar.webp`,
+        placeholder: "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABwAQCdASoQAAkAAoBCJZQCdAFAAAD+918OnkynQYC9DMWTqR7HuDiMM6wAAA==",
         alt: "Meløyvær med temperatur, vind og timevarsel for Ørnes",
         tags: "TypeScript, i drift",
         description: "Vær- og tidevannsapp med timevarsel, vind og tidevannsnivåer.",
@@ -30,6 +32,7 @@ const featured = [
         title: "Boligpriser i California",
         to: "/projects/boligpriser",
         image: `${images}/cards/boligpriser.webp`,
+        placeholder: "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAkAAoBCJaQAAvqo4LTmAAD+/H0aIMZfTC+Wynugmx6DRuQaAAAA",
         alt: "Kart over California delt inn i prisregioner",
         tags: "Python, PySpark, pytest",
         description: "Distribuert datapipeline som rydder i og analyserer boligdata for 20 640 områder, og finner prisregioner.",
@@ -38,6 +41,7 @@ const featured = [
         title: "Sjå",
         to: "/projects/sjaa",
         image: `${images}/cards/sjaa.webp`,
+        placeholder: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAkAAoBCJYgCdAYs3uJ9W/6DgAD+0rDswOy1XNNptbqeECOSVQZFjSv1NYXH6hNU5ay16jNyULYMS/k5YcVk7pj65V1D7H8OUXnkBoGrFctnHj3tl09cq6xgAAAA",
         alt: "Hovedvinduet i videospilleren Sjå",
         tags: "Python, PyQt6, mpv",
         description: "Lett videospiller for Windows med tastaturstyring, forhåndsbilder på tidslinjen og gode undertekstverktøy.",
@@ -95,7 +99,7 @@ function Home() {
             <section className="mb-10">
                 <div className="flex items-baseline justify-between mb-4">
                     <h2 className="text-2xl font-medium text-foreground">Utvalgte prosjekter</h2>
-                    <Link to="/projects" className="text-sm text-primary hover:underline">Alle prosjekter</Link>
+                    <Link to="/projects" className="hit-slop text-sm text-primary hover:underline">Alle prosjekter</Link>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -104,6 +108,7 @@ function Home() {
                             <div className="group bg-content1 rounded-xl h-full overflow-hidden shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1.5">
                                 <div className="aspect-video overflow-hidden bg-content2">
                                     <ShimmerImage
+                                        placeholder={p.placeholder}
                                         src={p.image}
                                         alt={p.alt}
                                         className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"

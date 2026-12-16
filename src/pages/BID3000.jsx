@@ -1,3 +1,5 @@
+import useNotebook from '../hooks/useNotebook';
+import Skeleton from '../components/Skeleton';
 import GradeBadge from '../components/GradeBadge';
 import {BreadcrumbItem, Breadcrumbs} from "@heroui/breadcrumbs";
 import {Tab, Tabs} from "@heroui/tabs";
@@ -8,38 +10,18 @@ import {useNavigate} from "react-router-dom";
 import {Card, CardBody, CardHeader} from "@heroui/card";
 import {Code, Spacer} from "@heroui/react";
 import CodeBlock from "../components/CodeBlock";
-import React, {useEffect, useState} from "react";
+import React from "react";
 import NotebookViewer from "../components/NotebookViewer";
 import { PDFViewer } from "../components/PDFViewer";
 
 
 const BID3000 = () => {
-    const [notebook, setNotebook] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const { notebook, loading, error } = useNotebook('https://raw.githubusercontent.com/Scandiking/BID3000-Business-Intelligence/main/Analytics/BID3000.ipynb',
+        'Fikk ikke kontakt med GitHub. Sjekk nettforbindelsen og prøv igjen.');
 
     const navigate = useNavigate();
 
-useEffect(() => {
-    const url = 'https://raw.githubusercontent.com/Scandiking/BID3000-Business-Intelligence/main/Analytics/BID3000.ipynb'
 
-    fetch(url)
-        .then(res => {
-            if (!res.ok) throw new Error(`Fant ikke notebook-fila på GitHub (HTTP ${res.status}).`);
-            return res.json();
-        })
-        .then(data => {
-            if (!data.cells) throw new Error('Notebook-fila har ugyldig format og kan ikke vises.');
-            setNotebook(data);
-        })
-        .catch(err => setError(
-            err instanceof TypeError
-                ? 'Fikk ikke kontakt med GitHub. Sjekk nettforbindelsen og prøv igjen.'
-                : err.message
-        ))
-        .finally(() => setLoading(false));
-
-}, []);
 
 
 const schema_creation_sql = `
@@ -884,7 +866,7 @@ conn.close()
 
                                 <div>
 
-                                    {loading && <p>Laster notebook …</p>}
+                                    {loading && <Skeleton label="Laster notebook" />}
                                     {error && (
                                         <div
                                             className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">

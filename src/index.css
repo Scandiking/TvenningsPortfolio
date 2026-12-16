@@ -145,3 +145,30 @@ html {
   .grow-from-click, .theme-squash { animation: none; }
   .pill-tabs::before { transition: none !important; }
 }
+
+/* Overskrifter med jevne linjer, og tall som står i kolonne */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+table, time { font-variant-numeric: tabular-nums; }
+
+/* Større treffflate enn det som synes */
+.hit-slop { position: relative; }
+.hit-slop::after { content: ""; position: absolute; inset: -8px; }
+
+/* Hakk og hjemstrek på telefon */
+nav { padding-top: max(1rem, env(safe-area-inset-top)) !important; }
+nav, main, footer { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+footer { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)) !important; }
+[role="dialog"] > button[aria-label="Lukk"] {
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
+}
+
+/* Sammenhengende hjørnekurver (nettlesere som ikke støtter det, viser vanlige hjørner) */
+@supports (corner-shape: squircle) {
+  .rounded-xl, .rounded-2xl, .rounded-large { corner-shape: squircle; border-radius: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

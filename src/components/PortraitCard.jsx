@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useBackToClose } from '../hooks/useOverlay';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 
 const MAX_TILT = 14; // grader
@@ -10,6 +11,7 @@ function PortraitCard({ src, alt, name, title }) {
     const reduceMotion = useReducedMotion();
     const openerRef = useRef(null);
     const closeRef = useRef(null);
+    useBackToClose(open, () => setOpen(false));
 
     // Pekerens posisjon på kortet, fra 0 til 1. Midten er 0,5.
     const x = useMotionValue(0.5);

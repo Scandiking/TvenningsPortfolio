@@ -1,3 +1,4 @@
+import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
@@ -167,6 +168,9 @@ function Credit() {
 const Sjaa = () => {
     const navigate = useNavigate();
     const [lightbox, setLightbox] = useState(null);
+    const close = () => setLightbox(null);
+    useBackToClose(lightbox !== null, close);
+    const swipe = useSwipeToClose(close);
 
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
@@ -446,6 +450,7 @@ const Sjaa = () => {
             {/* LIGHTBOX: klikk utenfor bildet eller X for å lukke */}
             {lightbox && (
                 <div
+                    {...swipe}
                     role="dialog"
                     aria-modal="true"
                     aria-label={lightbox.title}

@@ -1,3 +1,4 @@
+import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Breadcrumbs, BreadcrumbItem } from "@heroui/breadcrumbs";
@@ -138,6 +139,9 @@ const sertifiseringer = [
 function OmMeg() {
     const navigate = useNavigate();
     const [open, setOpen] = useState(null); // indeks i fritid, eller null
+    const close = () => setOpen(null);
+    useBackToClose(open !== null, close);
+    const swipe = useSwipeToClose(close);
 
     // Escape lukker, piltaster blar, og scrolling låses mens lightboxen er åpen.
     useEffect(() => {
@@ -301,6 +305,7 @@ function OmMeg() {
             {/* LIGHTBOX — klikk utenfor bildet eller X for å lukke, piler for å bla */}
             {open !== null && (
                 <div
+                    {...swipe}
                     role="dialog"
                     aria-modal="true"
                     aria-label={fritid[open].caption}
