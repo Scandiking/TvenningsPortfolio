@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import PortraitCard from '../components/PortraitCard';
+import Magnetic from '../components/Magnetic';
+import ShimmerImage from '../components/ShimmerImage';
 
 const images = `${process.env.PUBLIC_URL}/images`;
 
@@ -10,40 +12,40 @@ const featured = [
     {
         title: "Defang",
         to: "/projects/defang",
-        image: `${images}/Defang/screenshots/home_clock_dark.webp`,
-        alt: "Hjemskjermen i Defang med klokke og en kort opplysning",
-        tags: "Kotlin · Android · Publisert på F-Droid",
+        image: `${images}/cards/defang.webp`,
+        alt: "Tre skjermer fra Defang: hjemskjerm med klokke, pause før åpning og regnestykke",
+        tags: "Kotlin, Android, publisert på F-Droid",
         description: "Android-launcher som legger inn en bevisst pause før du åpner apper som Instagram og TikTok.",
     },
     {
         title: "Meløyvær",
         to: "https://meloyvar.vercel.app",
         external: true,
-        image: `${images}/Meloyvar/forside.webp`,
+        image: `${images}/cards/meloyvar.webp`,
         alt: "Meløyvær med temperatur, vind og timevarsel for Ørnes",
-        tags: "TypeScript · I drift",
+        tags: "TypeScript, i drift",
         description: "Vær- og tidevannsapp med timevarsel, vind og tidevannsnivåer.",
     },
     {
         title: "Boligpriser i California",
         to: "/projects/boligpriser",
-        image: `${images}/Boligpriser/04_geographic_price_clusters.webp`,
+        image: `${images}/cards/boligpriser.webp`,
         alt: "Kart over California delt inn i prisregioner",
-        tags: "Python · PySpark · pytest",
+        tags: "Python, PySpark, pytest",
         description: "Distribuert datapipeline som rydder i og analyserer boligdata for 20 640 områder, og finner prisregioner.",
     },
     {
         title: "Sjå",
         to: "/projects/sjaa",
-        image: `${images}/Sjaa/hovedvindu.webp`,
+        image: `${images}/cards/sjaa.webp`,
         alt: "Hovedvinduet i videospilleren Sjå",
-        tags: "Python · PyQt6 · mpv",
+        tags: "Python, PyQt6, mpv",
         description: "Lett videospiller for Windows med tastaturstyring, forhåndsbilder på tidslinjen og gode undertekstverktøy.",
     },
 ];
 
-const primaryLink = "px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity";
-const secondaryLink = "px-5 py-2.5 rounded-full border border-primary text-primary font-medium hover:bg-content2 transition-colors";
+const primaryLink = "inline-block px-5 py-2.5 rounded-full bg-primary text-primary-foreground font-medium hover:opacity-90 transition-opacity";
+const secondaryLink = "inline-block px-5 py-2.5 rounded-full border border-primary text-primary font-medium hover:bg-content2 transition-colors";
 
 function Home() {
     const reduceMotion = useReducedMotion();
@@ -67,20 +69,25 @@ function Home() {
                     />
                 </motion.div>
                 <div className="text-center md:text-left">
-                    <motion.p {...enter(0.1)} className="text-primary font-medium mb-2">Åpen for jobb</motion.p>
                     <motion.h1 {...enter(0.2)} className="text-4xl md:text-5xl font-bold font-heading text-foreground mb-2">
                         Kristian Martin Tvenning
                     </motion.h1>
                     <motion.p {...enter(0.3)} className="text-2xl text-default-600 mb-4">Systemutvikler</motion.p>
                     <motion.p {...enter(0.4)} className="font-body text-default-500 max-w-2xl mb-6">
-                        Jeg bygger og slipper egne applikasjoner: en Android-launcher på F-Droid, en vær- og tidevannsapp i drift og en testet datapipeline i PySpark. Bachelor i IT og informasjonssystemer fra Universitetet i Sørøst-Norge.
+                        Jeg bygger og slipper egne applikasjoner: en Android-launcher på F-Droid, en vær- og tidevannsapp i drift og en testet datapipeline i PySpark. Bachelor i IT og informasjonssystemer fra Universitetet i Sørøst-Norge. Jeg er åpen for jobb.
                     </motion.p>
                     <motion.div {...enter(0.5)} className="flex flex-wrap justify-center md:justify-start gap-3">
-                        <a href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773" target="_blank" rel="noopener noreferrer" className={primaryLink}>
-                            Kontakt meg på LinkedIn
-                        </a>
-                        <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
-                        <Link to="/om-meg" className={secondaryLink}>Om meg</Link>
+                        <Magnetic>
+                            <a href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773" target="_blank" rel="noopener noreferrer" className={primaryLink}>
+                                Kontakt meg på LinkedIn
+                            </a>
+                        </Magnetic>
+                        <Magnetic>
+                            <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
+                        </Magnetic>
+                        <Magnetic>
+                            <Link to="/om-meg" className={secondaryLink}>Om meg</Link>
+                        </Magnetic>
                     </motion.div>
                 </div>
             </header>
@@ -88,18 +95,18 @@ function Home() {
             <section className="mb-10">
                 <div className="flex items-baseline justify-between mb-4">
                     <h2 className="text-2xl font-medium text-foreground">Utvalgte prosjekter</h2>
-                    <Link to="/projects" className="text-sm text-primary hover:underline">Alle prosjekter →</Link>
+                    <Link to="/projects" className="text-sm text-primary hover:underline">Alle prosjekter</Link>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {featured.map((p, i) => {
+                    {featured.map((p) => {
                         const inner = (
-                            <div className="group bg-content1 rounded-xl h-full overflow-hidden shadow-sm transition-shadow duration-200 hover:shadow-xl">
-                                <div className="h-64 overflow-hidden bg-content2">
-                                    <img
+                            <div className="group bg-content1 rounded-xl h-full overflow-hidden shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1.5">
+                                <div className="aspect-video overflow-hidden bg-content2">
+                                    <ShimmerImage
                                         src={p.image}
                                         alt={p.alt}
-                                        className="w-full h-full object-cover object-top motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                                        className="w-full h-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
                                     />
                                 </div>
                                 <div className="p-6">
@@ -109,20 +116,10 @@ function Home() {
                                 </div>
                             </div>
                         );
-                        return (
-                            <motion.div
-                                key={p.to}
-                                initial={reduceMotion ? false : { opacity: 0, y: 32 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.2 }}
-                                transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 2) * 0.1 }}
-                            >
-                                {p.external ? (
-                                    <a href={p.to} target="_blank" rel="noopener noreferrer" className="block h-full">{inner}</a>
-                                ) : (
-                                    <Link to={p.to} className="block h-full">{inner}</Link>
-                                )}
-                            </motion.div>
+                        return p.external ? (
+                            <a key={p.to} href={p.to} target="_blank" rel="noopener noreferrer" className="block h-full">{inner}</a>
+                        ) : (
+                            <Link key={p.to} to={p.to} className="block h-full">{inner}</Link>
                         );
                     })}
                 </div>
@@ -135,7 +132,7 @@ function Home() {
                     <Link to="/emner/bid3000" className="text-primary underline underline-offset-2">Business Intelligence</Link>.
                     Emnesidene viser arbeidskrav, eksamener og prosjekter.
                 </p>
-                <Link to="/emner" className="text-primary font-medium hover:underline">Se alle emner →</Link>
+                <Link to="/emner" className="text-primary font-medium hover:underline">Se alle emner</Link>
             </section>
         </div>
     );

@@ -18,7 +18,7 @@ export function PDFViewer({ src, title = '' }) {
     const friendlyError = (msg) => {
         if (!msg) return 'Kunne ikke laste PDF-en.';
         if (/invalid pdf structure|missing pdf/i.test(msg))
-            return 'Dokumentet er ikke tilgjengelig ennå — fila mangler eller er ikke lastet opp.';
+            return 'Dokumentet er ikke tilgjengelig ennå. Fila mangler eller er ikke lastet opp.';
         if (/failed to fetch|networkerror|load failed/i.test(msg))
             return 'Fikk ikke kontakt med serveren. Sjekk nettforbindelsen og prøv igjen.';
         if (/password/i.test(msg))
@@ -85,7 +85,7 @@ export function PDFViewer({ src, title = '' }) {
                             )}
                             <a href={src} target="_blank" rel="noopener noreferrer"
                                className="text-primary hover:underline">
-                                Prøv å åpne i nytt vindu ↗
+                                Prøv å åpne i nytt vindu
                             </a>
                         </div>
                     }

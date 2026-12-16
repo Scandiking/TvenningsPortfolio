@@ -36,7 +36,7 @@ const FINDINGS = [
     {
         file: "05_value_distribution.webp",
         title: "Et skjult tak i dataene",
-        caption: "Folketellingen kuttet alle verdier på 500 000 dollar. Pipelinen oppdager og merker disse radene, i stedet for å late som de er ekte.",
+        caption: "Folketellingen kuttet alle verdier på 500 000 dollar. Pipelinen oppdager og merker disse radene, i stedet for å behandle dem som vanlige priser.",
     },
     {
         file: "01_correlation_heatmap.webp",
@@ -220,7 +220,7 @@ function SplitWorkIllustration() {
     return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-default-600">
             <div className="rounded-lg bg-content2 p-4 flex flex-col items-center gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wide text-default-500">Vanlig måte</span>
+                <span className="text-sm font-semibold text-default-500">Vanlig måte</span>
                 <div className="flex items-end gap-3 h-28">
                     <Person className="w-8 h-8 text-default-500" />
                     <Pile count={12} />
@@ -228,7 +228,7 @@ function SplitWorkIllustration() {
                 <span className="text-sm text-center">Én maskin tar alt. Går tregt, eller går tom for minne.</span>
             </div>
             <div className="rounded-lg bg-primary/10 p-4 flex flex-col items-center gap-3">
-                <span className="text-xs font-semibold uppercase tracking-wide text-primary">Med Spark</span>
+                <span className="text-sm font-semibold text-primary">Med Spark</span>
                 <div className="flex items-end gap-3 h-28">
                     {[0, 1, 2, 3].map((i) => (
                         <div key={i} className="flex flex-col items-center gap-1">
@@ -257,10 +257,7 @@ function Arrow() {
 function StepCard({ step }) {
     return (
         <div className="flex-1 rounded-lg bg-content1 p-4 shadow-sm flex flex-col gap-2 min-w-0">
-            <div className="flex items-center gap-2 text-primary">
-                {step.icon}
-                <span className="text-xs font-semibold text-default-500">{step.n}</span>
-            </div>
+            <div className="text-primary">{step.icon}</div>
             <h3 className="font-semibold text-foreground">{step.label}</h3>
             <p className="text-sm text-default-600">{step.text}</p>
             <p className="text-xs text-default-400 mt-auto">{step.tech}</p>
@@ -320,7 +317,7 @@ const Boligpriser = () => {
                     Se kode på GitHub
                 </a>
                 <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
-                    Python · PySpark · MLlib · MIT
+                    Python, PySpark, MLlib, MIT
                 </span>
             </div>
 
@@ -436,7 +433,7 @@ const Boligpriser = () => {
                             </p>
                             <div className="flex flex-col lg:flex-row gap-3 lg:items-stretch">
                                 <div className="flex-[4] rounded-xl bg-primary/10 p-3 flex flex-col gap-2">
-                                    <span className="text-xs font-semibold uppercase tracking-wide text-primary">Spark: fordelt på mange kjerner</span>
+                                    <span className="text-sm font-semibold text-primary">Spark: fordelt på mange kjerner</span>
                                     <div className="flex flex-col lg:flex-row gap-2 lg:items-stretch">
                                         {STEPS.slice(0, 4).map((s, i) => (
                                             <div key={s.n} className="contents">
@@ -448,7 +445,7 @@ const Boligpriser = () => {
                                 </div>
                                 <Arrow />
                                 <div className="flex-1 rounded-xl bg-warning/10 p-3 flex flex-col gap-2">
-                                    <span className="text-xs font-semibold uppercase tracking-wide text-warning-600">Én maskin: små resultater</span>
+                                    <span className="text-sm font-semibold text-warning-600">Én maskin: små resultater</span>
                                     <StepCard step={STEPS[4]} />
                                 </div>
                             </div>
@@ -468,7 +465,7 @@ const Boligpriser = () => {
                                 {BENCH.map((b) => (
                                     <div key={b.label} className="flex flex-col gap-1">
                                         <div className="flex justify-between text-sm">
-                                            <span className="font-medium text-foreground">{b.label} · {b.rowsText}</span>
+                                            <span className="font-medium text-foreground">{b.label}, {b.rowsText}</span>
                                             <span className="text-default-500">{b.time}</span>
                                         </div>
                                         <div className="h-4 w-full rounded-full bg-content2 overflow-hidden">
@@ -483,7 +480,7 @@ const Boligpriser = () => {
                             <p className="text-sm text-default-600 leading-relaxed">
                                 Jeg blåste opp datasettet til over 5 millioner rader og kjørte nøyaktig samme kode. Jo mer
                                 data, jo flere rader i sekundet. Spark er bygget for nettopp dette. Målt på én bærbar PC
-                                med 8 kjerner; på en ekte klynge endres bare én innstilling.
+                                med 8 kjerner; på en klynge endres bare én innstilling.
                             </p>
                         </CardBody>
                     </Card>
@@ -508,7 +505,7 @@ const Boligpriser = () => {
                                 <div>
                                     <h2 className="text-xl font-semibold text-foreground mb-2">Kvalitet</h2>
                                     <ul className="list-disc pl-5 space-y-1.5">
-                                        <li><span className="font-medium text-foreground">31 pytest-tester</span> kjører ekte Spark-jobber på små, håndlagde datasett med kjente svar.</li>
+                                        <li><span className="font-medium text-foreground">31 pytest-tester</span> kjører Spark-jobber på små, håndlagde datasett med kjente svar.</li>
                                         <li><span className="font-medium text-foreground">GitHub Actions</span> kjører testene ved hver push.</li>
                                         <li><span className="font-medium text-foreground">Dev Container:</span> klon, åpne, kjør. Ikke noe manuelt Java- eller Spark-oppsett.</li>
                                         <li><span className="font-medium text-foreground">Strukturert logging</span> med tid og radtall per steg.</li>
@@ -588,7 +585,7 @@ const Boligpriser = () => {
                     aria-modal="true"
                     aria-label={lightbox.title}
                     onClick={() => setLightbox(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+                    className="grow-from-click fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
                 >
                     <button
                         type="button"

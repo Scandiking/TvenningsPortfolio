@@ -12,8 +12,8 @@ import AnimatedTabs from "../components/AnimatedTabs";
 // så samme bilde vises i begge temaer.
 const SHOTS = [
     { file: "home_clock.webp", title: "Hjemskjerm", caption: "Klokke, dato og en kildebelagt opplysning. Ingen ikoner, ingen merker, ingenting som roper." },
-    { file: "home_tidbit.webp", title: "Hjemskjerm uten klokke", caption: "Bare opplysningen. Hjemskjermen kan skrus ned til det absolutt minimale." },
-    { file: "home_empty.webp", title: "Tom hjemskjerm", caption: "Helt tom. Det er ingenting å klikke seg videre til herfra." },
+    { file: "home_tidbit.webp", title: "Hjemskjerm uten klokke", caption: "Skjermen viser bare opplysningen. Hjemskjermen kan skrus ned til det absolutt minimale." },
+    { file: "home_empty.webp", title: "Tom hjemskjerm", caption: "Skjermen er helt tom. Det er ingenting å klikke seg videre til herfra." },
     { file: "drawer.webp", title: "App-skuff", caption: "Alfabetisk liste med søk og bokstavindeks. Bare tekst, uten fargerike ikoner som frister." },
     { file: "intent_gate.webp", title: "Intent gate", caption: "Pause i fullskjerm før en overvåket app åpnes: en opplysning, et forslag til noe annet å gjøre, og «skyv for å åpne».", dark: false },
     { file: "gate_math_personal.webp", title: "Mattelås + personlig linje", caption: "Løs et regnestykke for å åpne. Av og til vises dine egne tall: «This is what you spend 47 minutes a day on?»", dark: false },
@@ -24,7 +24,7 @@ const SHOTS = [
     { file: "timer_adjustment.webp", title: "Tidsinnstillinger", caption: "Portforsinkelse (8 sek), øktgrense (15 min) og nedkjøling (30 min)." },
     { file: "settings.webp", title: "Innstillinger", caption: "Overvåkede nettsider, jobbprofil-apper, QR/strekkode-lås og mattelås." },
     { file: "settings_unlock.webp", title: "Opplåsing og terskel", caption: "Vanskelighetsgrad på mattelåsen, personlige linjer og adaptiv terskel som øker ventetiden ved gjentatte åpninger." },
-    { file: "tidbit_library.webp", title: "Tidbit-bibliotek", caption: "Kildebelagte fakta om manipulerende design — pull-to-refresh, uendelig scroll, variabel belønning." },
+    { file: "tidbit_library.webp", title: "Tidbit-bibliotek", caption: "Kildebelagte fakta om manipulerende design: pull-to-refresh, uendelig scroll, variabel belønning." },
 ];
 
 const SHOT_BASE = `${process.env.PUBLIC_URL}/images/Defang/screenshots`;
@@ -44,13 +44,13 @@ function PhoneShot({ onOpen, ...shot }) {
             >
                 <img
                     src={`${SHOT_BASE}/${file}`}
-                    alt={`Defang – ${title}`}
+                    alt={`Defang: ${title}`}
                     loading="lazy"
                     className="h-full w-full object-cover dark:hidden"
                 />
                 <img
                     src={`${SHOT_BASE}/${darkFileOf(shot)}`}
-                    alt={`Defang – ${title}`}
+                    alt={`Defang: ${title}`}
                     loading="lazy"
                     className="hidden h-full w-full object-cover dark:block"
                 />
@@ -93,7 +93,7 @@ const Defang = () => {
             </div>
 
             {/* TITTEL + INGRESS */}
-            <h1 className="text-3xl font-bold mb-2">Defang — en fartsdump, ikke en mur</h1>
+            <h1 className="text-3xl font-bold mb-2">Defang: en fartsdump, ikke en mur</h1>
             <p className="text-default-500 max-w-3xl mb-5">
                 Android-oppstarter som legger en bevisst pause mellom impulsen og handlingen. Ikke en blokker
                 som tvinger deg til bråslutt, men et verktøy som bryter selve vane-loopen bak
@@ -114,7 +114,7 @@ const Defang = () => {
                     Se kode på GitHub
                 </a>
                 <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
-                    Kotlin · Jetpack Compose · GPLv3 · v0.1.6
+                    Kotlin, Jetpack Compose, GPLv3, v0.1.6
                 </span>
             </div>
 
@@ -149,7 +149,7 @@ const Defang = () => {
                                 <h2 className="text-xl font-semibold mb-2">Løsningen: friksjon, ikke forbud</h2>
                                 <p className="text-default-600">
                                     Defang blokkerer ikke. Du kan fortsatt åpne Instagram, og du kan fortsatt overstyre
-                                    timeren. Poenget er å legge inn nettopp nok friksjon til at du må <em>ville</em> det —
+                                    timeren. Poenget er å legge inn nettopp nok friksjon til at du må <em>ville</em> det,
                                     å gjøre den ubevisste åpningen bevisst. En mur skaper press, og press krever utløp.
                                     En fartsdump skaper pause. Pause til å gjøre et bevisst valg.
                                 </p>
@@ -159,7 +159,7 @@ const Defang = () => {
                                     <span className="font-semibold text-foreground">Vanebrudd, ikke symptombehandling.</span>{" "}
                                     En ren blokker fjerner bare tilgangen, altså symptomet. I det øyeblikket blokkeren er borte,
                                     er loopen intakt, og man har gått tilbake igjen. Defang retter seg mot selve loopen: den bryter <em>signalet</em> med en
-                                    pause før, og forsøker å gi en <em>ekte belønning</em> etterpå.
+                                    pause før, og forsøker å gi en <em>belønning du kan ta på</em> etterpå.
                                 </p>
                             </div>
                         </CardBody>
@@ -193,7 +193,7 @@ const Defang = () => {
                                     Et scroll gir en dopamin-topp som falmer på sekunder. Dette er akkurat kort nok til at du trenger neste ladning.
                                     Å fullføre noe konkret gir en annen slags belønning: den som varer. Derfor foreslår Defang små,
                                     fullførbare oppgaver («sett én ting tilbake der den hører hjemme») etter en økt. Ikke for å gjøre deg
-                                    produktiv, men for å gi belønningssystemet noe <em>ekte</em> å jobbe med før loopen resettes.
+                                    produktiv, men for å gi belønningssystemet noe <em>håndfast</em> å jobbe med før loopen resettes.
                                 </p>
                             </CardBody>
                         </Card>
@@ -208,7 +208,7 @@ const Defang = () => {
                                     noen som står foran deg, smiler og gir to tomler opp. Samme belønningskrets, samme signal om
                                     sosial aksept, samme dopamin. Det er dette som gjør like-knappen så potent: den kaprer en
                                     eldgammel mekanisme for flokktilhørighet og leverer den i uforutsigbare doser, når som helst,
-                                    gjennom en glassplate i lomma di. Følelsen er ekte. Det er leveringssystemet som er manipulert.
+                                    gjennom en glassplate i lomma di. Du føler det du føler. Det er leveringssystemet som er manipulert.
                                 </p>
                             </CardBody>
                         </Card>
@@ -238,7 +238,7 @@ const Defang = () => {
                                     Systemene som jobber mot deg er ikke rettet mot kunnskapen din. Du vet allerede om <em>"algoritmen"</em>. Systemene er rettet mot den delen av
                                     hjernen din som handler før du tenker. Å vite at Instagram er designet for å holde deg der, har ikke
                                     vært nok. Defang ber deg ikke prøve hardere. Den setter en liten pause mellom impulsen og
-                                    handlingen — og det er i den pausen prefrontal cortex, den bevisste beslutningen, får plass.
+                                    handlingen, og det er i den pausen prefrontal cortex, den bevisste beslutningen, får plass.
                                 </p>
                             </CardBody>
                         </Card>
@@ -249,11 +249,11 @@ const Defang = () => {
                 <Tab key="virker" title="Slik virker det">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {[
-                            { t: "Intensjonsport", d: "Når du åpner en overvåket app, dukker en full-skjerms pause opp før appen laster. Du leser en tidbit om hvordan appen manipulerer deg, og velger et forhåndsdeklarert formål — eller venter ut nedtellingen. Kan alltid avbrytes: det er en fartsdump, ikke en felle." },
+                            { t: "Intensjonsport", d: "Når du åpner en overvåket app, dukker en full-skjerms pause opp før appen laster. Du leser en tidbit om hvordan appen manipulerer deg, og velger et forhåndsdeklarert formål, eller venter ut nedtellingen. Kan alltid avbrytes: det er en fartsdump, ikke en felle." },
                             { t: "Sesjonstidtaker (HUD)", d: "Inne i appen teller en liten HUD ned øktgrensen din (standard 15 min). Når den når null, skyves appen automatisk til bakgrunnen." },
-                            { t: "Sluttkort med friksjon", d: "Ved øktslutt: hvor lenge du var inne, ditt eget oppgitte formål vs. tid brukt, og «Jeg trenger mer tid» — men knappen er skjult de første 30 sekundene, krever en skriftlig begrunnelse (min. 10 tegn), og gjelder bare én gang per dag på tvers av alle apper." },
+                            { t: "Sluttkort med friksjon", d: "Ved øktslutt: hvor lenge du var inne, ditt eget oppgitte formål vs. tid brukt, og «Jeg trenger mer tid», men knappen er skjult de første 30 sekundene, krever en skriftlig begrunnelse (min. 10 tegn), og gjelder bare én gang per dag på tvers av alle apper." },
                             { t: "Nedkjølingslås", d: "Etter økta (eller forlengelsen) låses appen en cooldown-periode (standard 30 min). Å lukke og umiddelbart åpne igjen blokkeres. Låsen overlever omstart av telefonen." },
-                            { t: "Per-app gråtone", d: "Overvåkede apper rendres i gråtone via en overlay — de dopamin-kodede fargene som gjør feeden belønnende fjernes, mens kamera, kart og kalkulator beholder fargene." },
+                            { t: "Per-app gråtone", d: "Overvåkede apper rendres i gråtone via en overlay. De dopamin-kodede fargene som gjør feeden belønnende fjernes, mens kamera, kart og kalkulator beholder fargene." },
                             { t: "Varselssamling", d: "Varsler fra overvåkede apper holdes tilbake og leveres samlet i tidsvinduer du velger. Anrop og meldinger fra kontakter i adresseboka slipper alltid gjennom." },
                         ].map((f) => (
                             <Card key={f.t} className="h-full">
@@ -272,7 +272,7 @@ const Defang = () => {
                         <CardBody className="gap-6">
                             <p className="text-sm text-default-500">
                                 Skjermbilder fra debug-bygg, kjørt i Android-emulator.
-                                De følger temaet på siden — bytt til lys/mørk modus for å se appens eget lyse eller mørke tema.
+                                De følger temaet på siden. Bytt til lys/mørk modus for å se appens eget lyse eller mørke tema.
                                 Portene og nedkjølingslåsen er mørke overlegg i begge temaer.
                             </p>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-8">
@@ -291,12 +291,12 @@ const Defang = () => {
                             <div>
                                 <h2 className="text-xl font-semibold text-foreground mb-2">Teknologistabel</h2>
                                 <ul className="list-disc pl-5 space-y-1.5">
-                                    <li><span className="font-medium text-foreground">Kotlin + Jetpack Compose</span> — launcher- og innstillings-UI.</li>
-                                    <li><span className="font-medium text-foreground">AccessibilityService</span> — deteksjon av app i forgrunnen via <code>TYPE_WINDOW_STATE_CHANGED</code>.</li>
-                                    <li><span className="font-medium text-foreground">View-baserte overlays</span> — intent gate, HUD og end card kjører i tjenesten, uten Activity-livssyklus.</li>
-                                    <li><span className="font-medium text-foreground">Room</span> — persistering av økter og app-konfigurasjon.</li>
-                                    <li><span className="font-medium text-foreground">DataStore</span> — onboarding-status og daglig forlengelses-sporing.</li>
-                                    <li><span className="font-medium text-foreground">Hilt</span> — dependency injection.</li>
+                                    <li><span className="font-medium text-foreground">Kotlin + Jetpack Compose</span>: launcher- og innstillings-UI.</li>
+                                    <li><span className="font-medium text-foreground">AccessibilityService</span>: deteksjon av app i forgrunnen via <code>TYPE_WINDOW_STATE_CHANGED</code>.</li>
+                                    <li><span className="font-medium text-foreground">View-baserte overlays</span>: intent gate, HUD og end card kjører i tjenesten, uten Activity-livssyklus.</li>
+                                    <li><span className="font-medium text-foreground">Room</span>: persistering av økter og app-konfigurasjon.</li>
+                                    <li><span className="font-medium text-foreground">DataStore</span>: onboarding-status og daglig forlengelses-sporing.</li>
+                                    <li><span className="font-medium text-foreground">Hilt</span>: dependency injection.</li>
                                 </ul>
                             </div>
                             <div className="flex flex-wrap gap-2 text-xs">
@@ -307,7 +307,7 @@ const Defang = () => {
                             </div>
                             <p className="text-sm text-default-500">
                                 Plattformbegrensning: uten root eller et tredjeparts-API kan ikke launcheren fjerne Reels-fanen,
-                                skru av pull-to-refresh eller endre feed-algoritmen. Defang eier <em>signalet</em> og <em>landingen</em> —
+                                skru av pull-to-refresh eller endre feed-algoritmen. Defang eier <em>signalet</em> og <em>landingen</em>,
                                 ikke innsiden av appen.
                             </p>
                         </CardBody>
@@ -323,7 +323,7 @@ const Defang = () => {
                     aria-modal="true"
                     aria-label={lightbox.title}
                     onClick={() => setLightbox(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-in fade-in"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 grow-from-click"
                 >
                     <button
                         type="button"
@@ -341,12 +341,12 @@ const Defang = () => {
                     >
                         <img
                             src={`${SHOT_BASE}/${lightbox.file}`}
-                            alt={`Defang – ${lightbox.title}`}
+                            alt={`Defang: ${lightbox.title}`}
                             className="max-h-[80vh] w-auto rounded-lg border-4 border-black shadow-2xl dark:hidden"
                         />
                         <img
                             src={`${SHOT_BASE}/${darkFileOf(lightbox)}`}
-                            alt={`Defang – ${lightbox.title}`}
+                            alt={`Defang: ${lightbox.title}`}
                             className="hidden max-h-[80vh] w-auto rounded-lg border-4 border-black shadow-2xl dark:block"
                         />
                         <figcaption className="text-center text-white max-w-md">

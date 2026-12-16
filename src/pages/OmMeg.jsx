@@ -130,9 +130,9 @@ const sertifiseringer = [
     { title: "Python Essentials 1", status: "fullført" },
     { title: "Python 3 Certification Course", status: "fullført" },
     { title: "Microsoft Azure Fundamentals (AZ-900)", status: "kurs fullført" },
-    { title: "Microsoft Applied Skills — Migrate SQL Server workloads to Azure SQL Database", status: "planlagt" },
+    { title: "Microsoft Applied Skills: Migrate SQL Server workloads to Azure SQL Database", status: "planlagt" },
     { title: "HackerRank SQL Certification", status: "planlagt" },
-    { title: "DP-300 — Microsoft Certified: Azure Database Administrator Associate", status: "mål" },
+    { title: "DP-300: Microsoft Certified: Azure Database Administrator Associate", status: "mål" },
 ];
 
 function OmMeg() {
@@ -184,7 +184,7 @@ function OmMeg() {
                         <h1 className="text-3xl font-medium text-foreground mb-2">Kristian Martin Tvenning</h1>
                         <p className="text-default-500 font-body mb-4">Systemutvikler med bachelorgrad i IT og informasjonssystemer fra Universitetet i Sørøst-Norge på campus Hønefoss</p>
                         <p className="font-body text-default-600 text-lg">
-                            Nyutdannet systemutvikler som bygger og slipper egne applikasjoner: en Android-launcher publisert på F-Droid, en vær- og tidevannsapp i drift, og en testet datapipeline i PySpark. Erfaring med Java og Spring Boot, Kotlin og Android, React og TypeScript, SQL og Python — og praksis fra et tverrfaglig IT-team i SpareBank 1. Analytisk, nøye, og vant til å ta en oppgave fra idé til ferdig løsning.
+                            Nyutdannet systemutvikler som bygger og slipper egne applikasjoner: en Android-launcher publisert på F-Droid, en vær- og tidevannsapp i drift, og en testet datapipeline i PySpark. Erfaring med Java og Spring Boot, Kotlin og Android, React og TypeScript, SQL og Python, og praksis fra et tverrfaglig IT-team i SpareBank 1. Analytisk, nøye, og vant til å ta en oppgave fra idé til ferdig løsning.
                         </p>
                     </div>
                 </div>
@@ -305,7 +305,7 @@ function OmMeg() {
                     aria-modal="true"
                     aria-label={fritid[open].caption}
                     onClick={() => setOpen(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 grow-from-click"
                 >
                     <button
                         type="button"
@@ -340,7 +340,7 @@ function OmMeg() {
                             className="max-h-[80vh] max-w-full w-auto rounded-lg shadow-2xl"
                         />
                         <figcaption className="text-center text-sm font-semibold text-white">
-                            {fritid[open].caption} <span className="font-normal text-white/60">· {open + 1}/{fritid.length}</span>
+                            {fritid[open].caption} <span className="font-normal text-white/60">({open + 1}/{fritid.length})</span>
                         </figcaption>
                     </figure>
                 </div>

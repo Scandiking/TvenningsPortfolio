@@ -22,7 +22,7 @@ class ErrorBoundary extends React.Component {
             <div className="container mx-auto px-4 py-16 text-center">
                 <h1 className="text-3xl font-bold mb-4">Oi, her gikk noe galt 🛠️</h1>
                 <p className="text-default-500 mb-6">
-                    Siden krasjet uventet. Prøv å laste den på nytt — hvis det ikke hjelper,
+                    Siden krasjet uventet. Prøv å laste den på nytt. Hvis det ikke hjelper,
                     er feilen på min side, ikke din.
                 </p>
                 <details className="mb-6 text-left max-w-xl mx-auto">

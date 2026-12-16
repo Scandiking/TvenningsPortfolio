@@ -69,7 +69,7 @@ function PortraitCard({ src, alt, name, title }) {
                     aria-modal="true"
                     aria-label={alt}
                     onClick={() => setOpen(false)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-6"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-6 grow-from-click"
                 >
                     <button
                         ref={closeRef}
@@ -80,10 +80,7 @@ function PortraitCard({ src, alt, name, title }) {
                     >
                         ×
                     </button>
-                    <motion.div
-                        initial={reduceMotion ? false : { opacity: 0, scale: 0.7 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.35, ease: 'easeOut' }}
+                    <div
                         style={{ perspective: 1000 }}
                         className="w-full max-w-[min(28rem,70vh)]"
                     >
@@ -105,7 +102,7 @@ function PortraitCard({ src, alt, name, title }) {
                                 <motion.div aria-hidden="true" style={{ background: glare }} className="pointer-events-none absolute inset-0 mix-blend-soft-light" />
                             )}
                         </motion.figure>
-                    </motion.div>
+                    </div>
                 </div>,
                 document.body
             )}

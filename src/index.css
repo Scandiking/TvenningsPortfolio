@@ -88,3 +88,60 @@ html {
     animation: none;
   }
 }
+
+/* Fanepillen i AnimatedTabs */
+.pill-tabs { position: relative; }
+.pill-tabs::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--pill-left, 0);
+  right: calc(100% - var(--pill-right, 0px));
+  border-radius: 10px;
+  background: hsl(var(--heroui-background));
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.dark .pill-tabs::before { background: hsl(var(--heroui-default)); }
+.pill-tabs[data-dir="right"]::before { transition: right 0.22s ease-out, left 0.3s ease-in-out 0.09s; }
+.pill-tabs[data-dir="left"]::before { transition: left 0.22s ease-out, right 0.3s ease-in-out 0.09s; }
+
+/* Skjelettovergang for bilder */
+.shimmer { position: relative; }
+.shimmer img { clip-path: inset(0 100% 0 0); }
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.18) 50%, transparent 70%);
+  background-size: 250% 100%;
+  animation: shimmer 1.2s linear infinite;
+  pointer-events: none;
+}
+.shimmer-done img { clip-path: inset(0); animation: shimmer-reveal 0.8s ease-in-out; }
+.shimmer-done::after { animation: shimmer 0.8s ease-in-out 1 forwards; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@keyframes shimmer-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+/* Lysbokser vokser ut fra stedet du klikket */
+.grow-from-click {
+  transform-origin: var(--click-x, 50%) var(--click-y, 50%);
+  animation: grow-from-click 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes grow-from-click { from { transform: scale(0.1); opacity: 0; } }
+
+/* Temaikonet strekkes og lander rundt */
+.theme-squash { animation: theme-squash 0.4s ease-out; }
+@keyframes theme-squash {
+  0% { transform: scale(0.6, 0.9); }
+  40% { transform: scale(1.3, 0.8); }
+  70% { transform: scale(0.92, 1.08); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer img, .shimmer-done img { clip-path: none; animation: none; }
+  .shimmer::after { display: none; }
+  .grow-from-click, .theme-squash { animation: none; }
+  .pill-tabs::before { transition: none !important; }
+}

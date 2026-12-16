@@ -106,7 +106,7 @@ const PREVIEW_STEPS = [
         icon: icon("M15.042 21.672 13.684 16.6m0 0-2.51 2.225.569-9.47 5.227 7.917-3.286-.672ZM12 2.25V4.5m5.834.166-1.591 1.591M20.25 10.5H18M7.757 14.743l-1.59 1.59M6 10.5H3.75m4.007-4.243-1.59-1.59"),
     },
     {
-        n: 2, label: "Egen, stille spiller",
+        n: 2, label: "Egen spiller uten lyd",
         text: "En ekstra mpv uten lyd og bilde åpner samme fil. Den startes først når noen faktisk holder musen der.",
         icon: icon("M6 20.25h12m-7.5-3v3m3-3v3m-10.125-3h17.25c.621 0 1.125-.504 1.125-1.125V4.875c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125Z"),
     },
@@ -125,7 +125,7 @@ const PREVIEW_STEPS = [
 const TECH = ["Python", "PyQt6", "libmpv (python-mpv)", "OpenGL", "QSS", "Qt Linguist", "OpenSubtitles API", "GitHub Releases API"];
 
 const DECISIONS = [
-    { title: "mpv i stedet for Qt Multimedia:", text: "Qt sin motor ga svart bilde på AV1-video. mpv har programvaredekoder for AV1 og ekte bakoverspilling, og bruker skjermkortet der det støttes." },
+    { title: "mpv i stedet for Qt Multimedia:", text: "Qt sin motor ga svart bilde på AV1-video. mpv har programvaredekoder for AV1 og bakoverspilling, og bruker skjermkortet der det støttes." },
     { title: "Motoren bak et eget grensesnitt:", text: "Brukergrensesnittet snakker med en PlayerBackend-klasse, ikke med mpv direkte. Derfor gikk motorbyttet smertefritt." },
     { title: "Tekst på engelsk i koden, oversatt til bokmål:", text: "Vanlig praksis i Qt. Nye språk legges til som en fil, uten kodeendring. Sjå følger språket i Windows." },
     { title: "Ingen popup midt i filmen:", text: "Ny versjon vises som en diskret knapp i menylinjen. Nedlastingen sjekkes mot SHA-256 fra GitHub før den kjøres." },
@@ -203,7 +203,7 @@ const Sjaa = () => {
 
             <div className="flex flex-wrap gap-2 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
-                    Python · PyQt6 · libmpv · Windows
+                    Python, PyQt6, libmpv, Windows
                 </span>
             </div>
 
@@ -392,10 +392,7 @@ const Sjaa = () => {
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                                     {PREVIEW_STEPS.map((s) => (
                                         <div key={s.n} className="rounded-lg bg-content2 p-4 flex flex-col gap-2">
-                                            <div className="flex items-center gap-2 text-primary">
-                                                {s.icon}
-                                                <span className="text-xs font-semibold text-default-500">{s.n}</span>
-                                            </div>
+                                            <div className="text-primary">{s.icon}</div>
                                             <h3 className="font-semibold text-foreground">{s.label}</h3>
                                             <p className="text-sm text-default-600">{s.text}</p>
                                         </div>
@@ -453,7 +450,7 @@ const Sjaa = () => {
                     aria-modal="true"
                     aria-label={lightbox.title}
                     onClick={() => setLightbox(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 grow-from-click"
                 >
                     <button
                         type="button"
