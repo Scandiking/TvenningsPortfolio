@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import PortraitCard from '../components/PortraitCard';
 import Magnetic from '../components/Magnetic';
 import ShimmerImage from '../components/ShimmerImage';
+import LinkReveal from '../components/LinkReveal';
 
 const images = `${process.env.PUBLIC_URL}/images`;
 
@@ -11,6 +12,7 @@ const images = `${process.env.PUBLIC_URL}/images`;
 const featured = [
     {
         title: "Defang",
+        shared: "defang",
         to: "/projects/defang",
         image: `${images}/cards/defang.webp`,
         placeholder: "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAkAAoBCJaQAA1Yyd9Z65AAA/vqWN7gS1xYWO8eO1Q3P3PyynAAAAAA=",
@@ -30,6 +32,7 @@ const featured = [
     },
     {
         title: "Boligpriser i California",
+        shared: "boligpriser",
         to: "/projects/boligpriser",
         image: `${images}/cards/boligpriser.webp`,
         placeholder: "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAkAAoBCJaQAAvqo4LTmAAD+/H0aIMZfTC+Wynugmx6DRuQaAAAA",
@@ -39,6 +42,7 @@ const featured = [
     },
     {
         title: "Sjå",
+        shared: "sjaa",
         to: "/projects/sjaa",
         image: `${images}/cards/sjaa.webp`,
         placeholder: "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAwAgCdASoQAAkAAoBCJYgCdAYs3uJ9W/6DgAD+0rDswOy1XNNptbqeECOSVQZFjSv1NYXH6hNU5ay16jNyULYMS/k5YcVk7pj65V1D7H8OUXnkBoGrFctnHj3tl09cq6xgAAAA",
@@ -53,23 +57,28 @@ const secondaryLink = "inline-block px-5 py-2.5 rounded-full border border-prima
 
 function Home() {
     const reduceMotion = useReducedMotion();
+    // Kommer portrettet flyttende fra Om meg, skal det ikke sveipes inn en gang til.
+    const [portraitArrives] = useState(() => document.documentElement.dataset.hero === 'portrett');
 
-    // Glir inn nedenfra, litt etter hverandre. Av for dem som har valgt redusert bevegelse.
+    // Sveipes fram fra venstre, som kortbildene. Av for dem som har valgt redusert bevegelse.
+    // De negative verdiene gir plass til skygger, ring og knapper som flytter seg.
     const enter = (delay) => ({
-        initial: reduceMotion ? false : { opacity: 0, y: 24 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.6, ease: 'easeOut', delay },
+        initial: reduceMotion ? false : { clipPath: 'inset(-25% 125% -25% -25%)' },
+        animate: { clipPath: 'inset(-25% -25% -25% -25%)' },
+        transition: { duration: 0.8, ease: 'easeInOut', delay },
     });
 
     return (
         <div className="container mx-auto px-4 py-8">
             <header className="bg-content1 rounded-xl shadow-sm p-6 md:p-10 mb-10 flex flex-col md:flex-row items-center gap-8">
-                <motion.div {...enter(0)} className="shrink-0">
+                <motion.div {...(portraitArrives ? {} : enter(0))} className="shrink-0">
                     <PortraitCard
                         src={`${images}/om-meg/portrett.jpg`}
                         alt="Portrett av Kristian Martin Tvenning"
                         name="Kristian Martin Tvenning"
                         title="Systemutvikler"
+                        to="/om-meg"
+                        shared="portrett"
                     />
                 </motion.div>
                 <div className="text-center md:text-left">
@@ -82,9 +91,14 @@ function Home() {
                     </motion.p>
                     <motion.div {...enter(0.5)} className="flex flex-wrap justify-center md:justify-start gap-3">
                         <Magnetic>
-                            <a href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773" target="_blank" rel="noopener noreferrer" className={primaryLink}>
+                            <LinkReveal
+                                href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773"
+                                name="LinkedIn"
+                                image={`${images}/om-meg/portrett.jpg`}
+                                className={primaryLink}
+                            >
                                 Kontakt meg på LinkedIn
-                            </a>
+                            </LinkReveal>
                         </Magnetic>
                         <Magnetic>
                             <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
@@ -106,8 +120,9 @@ function Home() {
                     {featured.map((p) => {
                         const inner = (
                             <div className="group bg-content1 rounded-xl h-full overflow-hidden shadow-sm transition-[box-shadow,transform] duration-300 hover:shadow-xl motion-safe:hover:-translate-y-1.5">
-                                <div className="aspect-video overflow-hidden bg-content2">
+                                <div data-shared={p.shared} className="aspect-video overflow-hidden bg-content2">
                                     <ShimmerImage
+                                        shared={p.shared}
                                         placeholder={p.placeholder}
                                         src={p.image}
                                         alt={p.alt}

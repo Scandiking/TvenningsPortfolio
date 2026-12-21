@@ -1,16 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { useBackToClose } from '../hooks/useOverlay';
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 
 const MAX_TILT = 14; // grader
 
 // Portrett som åpnes i fullskjerm, der bildet vipper etter pekeren med et lysskjær (som et samlekort).
-function PortraitCard({ src, alt, name, title }) {
+// Med `to` blir navn og tittel en lenke. `shape` og `size` styrer bildet som åpner kortet.
+function PortraitCard({ src, alt, name, title, to, shared, shape = "rounded-full", size = "w-40 h-40 md:w-56 md:h-56 shadow-lg ring-4 ring-primary/30" }) {
     const [open, setOpen] = useState(false);
     const reduceMotion = useReducedMotion();
     const openerRef = useRef(null);
     const closeRef = useRef(null);
+    const linkRef = useRef(null);
     useBackToClose(open, () => setOpen(false));
 
     // Pekerens posisjon på kortet, fra 0 til 1. Midten er 0,5.
@@ -40,7 +43,11 @@ function PortraitCard({ src, alt, name, title }) {
         const opener = openerRef.current;
         const onKey = (e) => {
             if (e.key === "Escape") setOpen(false);
-            if (e.key === "Tab") e.preventDefault(); // lukkeknappen er eneste kontroll
+            if (e.key !== "Tab") return;
+            // Hold fokus i dialogen: veksle mellom lukkeknappen og lenken, hvis den finnes.
+            e.preventDefault();
+            const next = document.activeElement === closeRef.current ? linkRef.current : closeRef.current;
+            (next || closeRef.current).focus();
         };
         window.addEventListener("keydown", onKey);
         const prevOverflow = document.body.style.overflow;
@@ -57,12 +64,13 @@ function PortraitCard({ src, alt, name, title }) {
         <>
             <button
                 ref={openerRef}
+                data-shared={shared}
                 type="button"
                 onClick={() => { reset(); setOpen(true); }}
                 aria-label="Vis portrettet i fullskjerm"
-                className="block shrink-0 rounded-full cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-primary motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105"
+                className={`block shrink-0 ${shape} cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-primary motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105`}
             >
-                <img src={src} alt={alt} className="w-40 h-40 md:w-56 md:h-56 rounded-full object-cover shadow-lg ring-4 ring-primary/30" />
+                <img src={src} alt={alt} className={`${size} ${shape} object-cover`} />
             </button>
 
             {open && createPortal(
@@ -95,10 +103,19 @@ function PortraitCard({ src, alt, name, title }) {
                             style={{ rotateX, rotateY }}
                             className="relative overflow-hidden rounded-2xl bg-content1 shadow-2xl touch-none select-none"
                         >
-                            <img src={src} alt={alt} draggable={false} className="block w-full aspect-square object-cover" />
+                            <img src={src} alt={alt} draggable={false} data-shared={shared && to ? `${shared}-kort` : undefined} className="block w-full aspect-square object-cover" />
                             <figcaption className="p-4 text-center">
-                                <span className="block text-xl font-bold font-heading text-foreground">{name}</span>
-                                <span className="block text-default-500">{title}</span>
+                                {to ? (
+                                    <Link ref={linkRef} to={to} className="group block rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                        <span className="block text-xl font-bold font-heading text-foreground underline decoration-primary/50 underline-offset-4 group-hover:text-primary">{name}</span>
+                                        <span className="block text-default-500 group-hover:text-primary">{title}</span>
+                                    </Link>
+                                ) : (
+                                    <>
+                                        <span className="block text-xl font-bold font-heading text-foreground">{name}</span>
+                                        <span className="block text-default-500">{title}</span>
+                                    </>
+                                )}
                             </figcaption>
                             {!reduceMotion && (
                                 <motion.div aria-hidden="true" style={{ background: glare }} className="pointer-events-none absolute inset-0 mix-blend-soft-light" />

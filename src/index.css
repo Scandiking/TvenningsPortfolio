@@ -130,6 +130,51 @@ html {
 }
 @keyframes grow-from-click { from { transform: scale(0.1); opacity: 0; } }
 
+/* Temabytte: ingen krysstoning, det nye temaet klippes fram som en sirkel (se ThemeSwitcher).
+   Kurven starter rolig og går over i jevn fart. */
+.theme-reveal::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+.theme-reveal::view-transition-new(root) {
+  mix-blend-mode: normal;
+  animation: theme-reveal 0.55s cubic-bezier(0.4, 0, 0.6, 0.6) both;
+}
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); }
+}
+/* Fargeoverganger på enkeltelementer ville hengt igjen i gammelt tema inne i sirkelen */
+.theme-reveal *, .theme-reveal *::before, .theme-reveal *::after { transition: none !important; }
+
+/* Prosjektbildet har bare navn mens man navigerer til eller fra prosjektet (se TransitionRoutes),
+   så temasirkelen ikke påvirkes. */
+[data-hero="defang"] [data-shared="defang"],
+[data-hero="boligpriser"] [data-shared="boligpriser"],
+[data-hero="sjaa"] [data-shared="sjaa"] { view-transition-name: project-hero; }
+::view-transition-group(project-hero) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+::view-transition-old(project-hero), ::view-transition-new(project-hero) { height: 100%; object-fit: cover; }
+
+/* Portrettet flytter seg mellom forsiden og Om meg. Er glanskortet åpent, er det kortbildet som flyttes. */
+[data-hero="portrett"] [data-shared="portrett"],
+[data-hero="portrett"] [data-shared="portrett-kort"] { view-transition-name: portrait; }
+[data-hero="portrett"]:has([data-shared="portrett-kort"]) [data-shared="portrett"] { view-transition-name: none; }
+::view-transition-group(portrait) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Bildene på Om meg vokser fra plassen sin til fullskjerm og tilbake */
+::view-transition-group(zoom) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+::view-transition-old(zoom), ::view-transition-new(zoom) { width: 100%; height: 100%; object-fit: cover; }
+
 /* Temaikonet strekkes og lander rundt */
 .theme-squash { animation: theme-squash 0.4s ease-out; }
 @keyframes theme-squash {

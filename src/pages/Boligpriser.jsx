@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
 import { Tab } from "@heroui/tabs";
 import { Card, CardBody, CardHeader } from "@heroui/card";
+import ProjectHero from '../components/ProjectHero';
 import AnimatedPage from "../components/AnimatedPage";
 import AnimatedTabs from "../components/AnimatedTabs";
 
@@ -297,6 +298,8 @@ const Boligpriser = () => {
                     <BreadcrumbItem onPress={() => navigate("/projects/boligpriser")}>Boligpriser i California</BreadcrumbItem>
                 </Breadcrumbs>
             </div>
+
+            <ProjectHero slug="boligpriser" alt="Kart over California delt inn i prisregioner" />
 
             {/* TITTEL + INGRESS */}
             <h1 className="text-3xl font-bold mb-2">Boligpriser i California: hva styrer prisen?</h1>

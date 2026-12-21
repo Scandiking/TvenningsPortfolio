@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
 import { Tab } from "@heroui/tabs";
 import { Card, CardBody, CardHeader } from "@heroui/card";
+import ProjectHero from '../components/ProjectHero';
 import AnimatedPage from "../components/AnimatedPage";
 import AnimatedTabs from "../components/AnimatedTabs";
 
@@ -196,6 +197,8 @@ const Sjaa = () => {
                     <BreadcrumbItem onPress={() => navigate("/projects/sjaa")}>Sjå</BreadcrumbItem>
                 </Breadcrumbs>
             </div>
+
+            <ProjectHero slug="sjaa" alt="Hovedvinduet i videospilleren Sjå" />
 
             {/* TITTEL + INGRESS */}
             <h1 className="text-3xl font-bold mb-2">Sjå: en lett videospiller for Windows</h1>

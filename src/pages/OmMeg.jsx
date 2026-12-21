@@ -1,17 +1,20 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
 import React, { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { Breadcrumbs, BreadcrumbItem } from "@heroui/breadcrumbs";
 import AnimatedPage from '../components/AnimatedPage';
+import PortraitCard from '../components/PortraitCard';
 
 const imgBase = `${process.env.PUBLIC_URL}/images/om-meg`;
 const portrait = `${imgBase}/portrett.jpg`;
 const banner = `${imgBase}/banner.webp`;
+const bannerAlt = "Padlebrett i Venvika i sommersola";
 
 // Fritidsbilder. Hver fil finnes som <file>.webp (1600px) og <file>-thumb.jpg (600px).
 const fritid = [
     { file: "fjelltopp", caption: "På Meløytinden, 582 m.o.h." },
-    { file: "padlebrett", caption: "Padlebrett på fjorden" },
+    { file: "padlebrett", caption: "Padlebrett i Venvika" },
     { file: "skitur", caption: "Tryning på ski i Hemsedal" },
     { file: "kveldstur-skog", caption: "Ettermiddagstur i Tanberglia" },
     { file: "varde", caption: "Ved varden på toppen av Meløytinden" },
@@ -23,6 +26,24 @@ const fritid = [
     { file: "sommerkveld", caption: "Sommerkveld" },
     { file: "sommertur", caption: "Sommertur i skogen" },
 ];
+
+const fullSrc = (i) => (i === "banner" ? banner : `${imgBase}/fritid/${fritid[i].file}.webp`);
+const canMorph = () => Boolean(document.startViewTransition) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Lar ett bilde vokse eller krympe over i et annet (se view-transition-name "zoom" i index.css).
+function morph(from, update, findTo) {
+    if (!canMorph() || !from) return update();
+    let to;
+    from.style.viewTransitionName = 'zoom';
+    const transition = document.startViewTransition(() => {
+        from.style.viewTransitionName = '';
+        flushSync(update);
+        to = findTo();
+        if (to) to.style.viewTransitionName = 'zoom';
+    });
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => { if (to) to.style.viewTransitionName = ''; });
+}
 
 const linkClass = "text-primary underline underline-offset-2 hover:opacity-80";
 
@@ -138,8 +159,26 @@ const sertifiseringer = [
 
 function OmMeg() {
     const navigate = useNavigate();
-    const [open, setOpen] = useState(null); // indeks i fritid, eller null
-    const close = () => setOpen(null);
+    const [open, setOpen] = useState(null); // indeks i fritid, "banner" eller null
+    const thumb = (i) => document.querySelector(`[data-zoom="${i}"]`);
+    const show = async (i) => {
+        // Storbildet må være lastet før overgangen, ellers vokser det fram tomt.
+        if (canMorph()) {
+            const img = new Image();
+            img.src = fullSrc(i);
+            await img.decode().catch(() => {});
+        }
+        morph(thumb(i), () => setOpen(i), () => document.querySelector('[data-zoomed]'));
+    };
+    const close = () => morph(document.querySelector('[data-zoomed]'), () => setOpen(null), () => {
+        const el = thumb(open);
+        el?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        return el;
+    });
+    // Banneret vises alene, fritidsbildene kan blas i.
+    const erBanner = open === "banner";
+    const bilde = open === null ? null
+        : { src: fullSrc(open), caption: erBanner ? bannerAlt : fritid[open].caption };
     useBackToClose(open !== null, close);
     const swipe = useSwipeToClose(close);
 
@@ -147,9 +186,9 @@ function OmMeg() {
     useEffect(() => {
         if (open === null) return;
         const onKey = (e) => {
-            if (e.key === "Escape") setOpen(null);
-            if (e.key === "ArrowRight") setOpen((i) => (i + 1) % fritid.length);
-            if (e.key === "ArrowLeft") setOpen((i) => (i - 1 + fritid.length) % fritid.length);
+            if (e.key === "Escape") close();
+            if (e.key === "ArrowRight") setOpen((i) => (i === "banner" ? i : (i + 1) % fritid.length));
+            if (e.key === "ArrowLeft") setOpen((i) => (i === "banner" ? i : (i - 1 + fritid.length) % fritid.length));
         };
         window.addEventListener("keydown", onKey);
         const prevOverflow = document.body.style.overflow;
@@ -169,20 +208,30 @@ function OmMeg() {
                 </Breadcrumbs>
             </div>
 
-            <div className="rounded-xl overflow-hidden shadow-sm mb-6">
+            <button
+                type="button"
+                data-zoom="banner"
+                onClick={() => show("banner")}
+                aria-label="Vis bannerbildet i fullskjerm"
+                className="group block w-full rounded-xl overflow-hidden shadow-sm mb-6 cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
                 <img
-                    alt="Padlebrett på fjorden i kveldssol"
+                    alt={bannerAlt}
                     src={banner}
-                    className="block w-full h-40 md:h-56 object-cover object-center_40%"
+                    className="block w-full h-40 md:h-56 object-cover object-center_40% motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
                 />
-            </div>
+            </button>
 
             <div className="bg-content1 rounded-xl shadow-sm p-6 mb-6">
                 <div className="flex flex-col md:flex-row gap-6 items-start">
-                    <img
-                        alt="Portrett av Kristian Martin Tvenning"
+                    <PortraitCard
                         src={portrait}
-                        className="w-32 h-32 md:w-40 md:h-40 rounded-xl object-cover shrink-0 shadow-sm"
+                        alt="Portrett av Kristian Martin Tvenning"
+                        name="Kristian Martin Tvenning"
+                        title="Systemutvikler"
+                        shared="portrett"
+                        shape="rounded-xl"
+                        size="w-32 h-32 md:w-40 md:h-40 shadow-sm"
                     />
                     <div>
                         <h1 className="text-3xl font-medium text-foreground mb-2">Kristian Martin Tvenning</h1>
@@ -275,7 +324,8 @@ function OmMeg() {
                         <button
                             key={b.file}
                             type="button"
-                            onClick={() => setOpen(i)}
+                            data-zoom={i}
+                            onClick={() => show(i)}
                             className="group relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                         >
                             <img
@@ -308,13 +358,13 @@ function OmMeg() {
                     {...swipe}
                     role="dialog"
                     aria-modal="true"
-                    aria-label={fritid[open].caption}
-                    onClick={() => setOpen(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 grow-from-click"
+                    aria-label={bilde.caption}
+                    onClick={close}
+                    className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ${canMorph() ? '' : 'grow-from-click'}`}
                 >
                     <button
                         type="button"
-                        onClick={() => setOpen(null)}
+                        onClick={(e) => { e.stopPropagation(); close(); }}
                         aria-label="Lukk"
                         className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
@@ -322,7 +372,7 @@ function OmMeg() {
                             <path d="M6 6l12 12M18 6L6 18" />
                         </svg>
                     </button>
-                    {[
+                    {!erBanner && [
                         { label: "Forrige", step: -1, pos: "left-2 md:left-6", d: "M15 6l-6 6 6 6" },
                         { label: "Neste", step: 1, pos: "right-2 md:right-6", d: "M9 6l6 6-6 6" },
                     ].map(({ label, step, pos, d }) => (
@@ -340,12 +390,14 @@ function OmMeg() {
                     ))}
                     <figure onClick={(e) => e.stopPropagation()} className="flex max-h-full flex-col items-center gap-3">
                         <img
-                            src={`${imgBase}/fritid/${fritid[open].file}.webp`}
-                            alt={fritid[open].caption}
+                            data-zoomed
+                            src={bilde.src}
+                            alt={bilde.caption}
                             className="max-h-[80vh] max-w-full w-auto rounded-lg shadow-2xl"
                         />
                         <figcaption className="text-center text-sm font-semibold text-white">
-                            {fritid[open].caption} <span className="font-normal text-white/60">({open + 1}/{fritid.length})</span>
+                            {bilde.caption}
+                            {!erBanner && <span className="font-normal text-white/60"> ({open + 1}/{fritid.length})</span>}
                         </figcaption>
                     </figure>
                 </div>

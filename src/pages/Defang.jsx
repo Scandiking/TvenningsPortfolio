@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
 import { Tab } from "@heroui/tabs";
 import { Card, CardBody, CardHeader } from "@heroui/card";
+import ProjectHero from '../components/ProjectHero';
 import AnimatedPage from "../components/AnimatedPage";
 import AnimatedTabs from "../components/AnimatedTabs";
 
@@ -95,6 +96,8 @@ const Defang = () => {
                     <BreadcrumbItem onPress={() => navigate("/projects/defang")}>Defang</BreadcrumbItem>
                 </Breadcrumbs>
             </div>
+
+            <ProjectHero slug="defang" alt="Tre skjermer fra Defang: hjemskjerm med klokke, pause før åpning og regnestykke" />
 
             {/* TITTEL + INGRESS */}
             <h1 className="text-3xl font-bold mb-2">Defang: en fartsdump, ikke en mur</h1>

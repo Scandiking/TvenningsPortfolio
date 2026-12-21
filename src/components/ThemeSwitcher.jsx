@@ -1,5 +1,32 @@
 import React from 'react';
+import { flushSync } from 'react-dom';
 import { useTheme } from '../context/ThemeProvider';
+
+// Det nye temaet vokser fram som en sirkel fra knappen. Uten View Transitions,
+// eller med redusert bevegelse, byttes temaet med en gang.
+function revealTheme(button, dark, apply) {
+    const root = document.documentElement;
+    const unchanged = root.classList.contains('dark') === dark;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (unchanged || reduceMotion || !document.startViewTransition) return apply();
+
+    const rect = button.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    // Sirkelen animeres i CSS, så den klipper allerede i første bilde.
+    root.style.setProperty('--reveal-x', `${x}px`);
+    root.style.setProperty('--reveal-y', `${y}px`);
+    root.style.setProperty('--reveal-r', `${radius}px`);
+    root.classList.add('theme-reveal');
+    const transition = document.startViewTransition(() => {
+        root.classList.toggle('dark', dark);
+        flushSync(apply);
+    });
+    transition.ready.catch(() => {});
+    transition.finished.finally(() => root.classList.remove('theme-reveal'));
+}
 
 const ThemeSwitcher = () => {
     const { theme, setTheme } = useTheme();
@@ -8,10 +35,13 @@ const ThemeSwitcher = () => {
         <div className="relative">
             <button
                 className="hit-slop p-2 rounded-full bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                onClick={() => {
+                onClick={(e) => {
                     // Roter gjennom temaene: light -> dark -> system -> light
                     const nextTheme = theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light';
-                    setTheme(nextTheme);
+                    const dark = nextTheme === 'system'
+                        ? window.matchMedia('(prefers-color-scheme: dark)').matches
+                        : nextTheme === 'dark';
+                    revealTheme(e.currentTarget, dark, () => setTheme(nextTheme));
                 }}
                 aria-label="Bytt tema"
             >
