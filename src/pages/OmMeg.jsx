@@ -1,6 +1,6 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
 import React, { useEffect, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { canMorph, morph } from '../hooks/useZoom';
 import { Link, useNavigate } from 'react-router-dom';
 import { Breadcrumbs, BreadcrumbItem } from "@heroui/breadcrumbs";
 import AnimatedPage from '../components/AnimatedPage';
@@ -28,23 +28,6 @@ const fritid = [
 ];
 
 const fullSrc = (i) => (i === "banner" ? banner : `${imgBase}/fritid/${fritid[i].file}.webp`);
-const canMorph = () => Boolean(document.startViewTransition) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-// Lar ett bilde vokse eller krympe over i et annet (se view-transition-name "zoom" i index.css).
-function morph(from, update, findTo) {
-    if (!canMorph() || !from) return update();
-    let to;
-    from.style.viewTransitionName = 'zoom';
-    const transition = document.startViewTransition(() => {
-        from.style.viewTransitionName = '';
-        flushSync(update);
-        to = findTo();
-        if (to) to.style.viewTransitionName = 'zoom';
-    });
-    transition.ready.catch(() => {});
-    transition.finished.finally(() => { if (to) to.style.viewTransitionName = ''; });
-}
-
 const linkClass = "text-primary underline underline-offset-2 hover:opacity-80";
 
 // Styrker med konkrete eksempler hentet fra fag og egne prosjekter.

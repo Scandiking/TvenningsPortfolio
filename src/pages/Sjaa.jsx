@@ -1,4 +1,5 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
+import { canMorph, useZoomLightbox } from '../hooks/useZoom';
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
@@ -138,7 +139,7 @@ function Shot({ shot, onOpen, className = "" }) {
     return (
         <button
             type="button"
-            onClick={() => onOpen(shot)}
+            onClick={(e) => onOpen(shot, e.currentTarget)}
             aria-label={`Vis «${shot.title}» i fullskjerm`}
             className={`block w-full overflow-hidden rounded-lg bg-black shadow-sm cursor-zoom-in transition-transform hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
         >
@@ -168,15 +169,14 @@ function Credit() {
 
 const Sjaa = () => {
     const navigate = useNavigate();
-    const [lightbox, setLightbox] = useState(null);
-    const close = () => setLightbox(null);
+    const [lightbox, show, close] = useZoomLightbox();
     useBackToClose(lightbox !== null, close);
     const swipe = useSwipeToClose(close);
 
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
         if (!lightbox) return;
-        const onKey = (e) => e.key === "Escape" && setLightbox(null);
+        const onKey = (e) => e.key === "Escape" && close();
         window.addEventListener("keydown", onKey);
         const prevOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
@@ -222,7 +222,7 @@ const Sjaa = () => {
                     <div className="flex flex-col gap-4">
                         <Card>
                             <CardBody className="gap-3">
-                                <Shot shot={HERO} onOpen={setLightbox} />
+                                <Shot shot={HERO} onOpen={show} />
                                 <Credit />
                             </CardBody>
                         </Card>
@@ -300,7 +300,7 @@ const Sjaa = () => {
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     {STYLE_SHOTS.map((s) => (
                                         <figure key={s.file} className="flex flex-col gap-2">
-                                            <Shot shot={s} onOpen={setLightbox} />
+                                            <Shot shot={s} onOpen={show} />
                                             <figcaption className="text-sm">
                                                 <span className="font-semibold text-foreground">{s.title}: </span>
                                                 <span className="text-default-600">{s.caption}</span>
@@ -318,7 +318,7 @@ const Sjaa = () => {
 
                         <Card>
                             <CardBody className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-                                <Shot shot={SHOTS[1]} onOpen={setLightbox} />
+                                <Shot shot={SHOTS[1]} onOpen={show} />
                                 <div className="flex flex-col gap-3 text-default-600 leading-relaxed">
                                     <h2 className="text-xl font-semibold text-foreground">Finne og tilpasse</h2>
                                     <ul className="list-disc pl-5 space-y-1.5 text-sm">
@@ -341,7 +341,7 @@ const Sjaa = () => {
                             {[HERO, ...SHOTS, ...STYLE_SHOTS].map((s) => (
                                 <Card key={s.file}>
                                     <CardBody className="gap-3">
-                                        <Shot shot={s} onOpen={setLightbox} />
+                                        <Shot shot={s} onOpen={show} />
                                         <div>
                                             <h3 className="text-lg font-semibold text-foreground">{s.title}</h3>
                                             <p className="text-sm text-default-600">{s.caption}</p>
@@ -377,7 +377,7 @@ const Sjaa = () => {
                                 ))}
                             </div>
                             <figure className="flex flex-col gap-2 lg:w-2/3 lg:self-center">
-                                <Shot shot={SHOTS[2]} onOpen={setLightbox} />
+                                <Shot shot={SHOTS[2]} onOpen={show} />
                                 <figcaption className="text-sm text-default-600 text-center">{SHOTS[2].caption}</figcaption>
                             </figure>
                         </CardBody>
@@ -405,7 +405,7 @@ const Sjaa = () => {
                                         </div>
                                     ))}
                                 </div>
-                                <Shot shot={SHOTS[0]} onOpen={setLightbox} className="lg:w-2/3 lg:self-center" />
+                                <Shot shot={SHOTS[0]} onOpen={show} className="lg:w-2/3 lg:self-center" />
                             </CardBody>
                         </Card>
 
@@ -457,12 +457,12 @@ const Sjaa = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label={lightbox.title}
-                    onClick={() => setLightbox(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 grow-from-click"
+                    onClick={close}
+                    className={`fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 ${canMorph() ? '' : 'grow-from-click'}`}
                 >
                     <button
                         type="button"
-                        onClick={() => setLightbox(null)}
+                        onClick={(e) => { e.stopPropagation(); close(); }}
                         aria-label="Lukk"
                         className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
@@ -472,6 +472,7 @@ const Sjaa = () => {
                     </button>
                     <figure onClick={(e) => e.stopPropagation()} className="flex max-h-full flex-col items-center gap-3">
                         <img
+                            data-zoomed
                             src={`${IMG_BASE}/${lightbox.file}`}
                             alt={lightbox.title}
                             className="max-h-[80vh] w-auto max-w-full rounded-lg shadow-2xl"

@@ -1,4 +1,5 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
+import { canMorph, useZoomLightbox } from '../hooks/useZoom';
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
@@ -40,7 +41,7 @@ function PhoneShot({ onOpen, ...shot }) {
         <figure className="flex flex-col gap-3">
             <button
                 type="button"
-                onClick={() => onOpen(shot)}
+                onClick={(e) => onOpen(shot, e.currentTarget)}
                 aria-label={`Vis ${title} i fullskjerm`}
                 className="mx-auto block w-full max-w-[240px] aspect-[9/20] rounded-[0.75rem] border-4 border-black bg-content2 overflow-hidden shadow-md cursor-zoom-in transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
@@ -67,15 +68,14 @@ function PhoneShot({ onOpen, ...shot }) {
 
 const Defang = () => {
     const navigate = useNavigate();
-    const [lightbox, setLightbox] = useState(null);
-    const close = () => setLightbox(null);
+    const [lightbox, show, close] = useZoomLightbox();
     useBackToClose(lightbox !== null, close);
     const swipe = useSwipeToClose(close);
 
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
         if (!lightbox) return;
-        const onKey = (e) => e.key === "Escape" && setLightbox(null);
+        const onKey = (e) => e.key === "Escape" && close();
         window.addEventListener("keydown", onKey);
         const prevOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
@@ -284,7 +284,7 @@ const Defang = () => {
                             </p>
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-8">
                                 {SHOTS.map((s) => (
-                                    <PhoneShot key={s.file} {...s} onOpen={setLightbox} />
+                                    <PhoneShot key={s.file} {...s} onOpen={show} />
                                 ))}
                             </div>
                         </CardBody>
@@ -330,12 +330,12 @@ const Defang = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label={lightbox.title}
-                    onClick={() => setLightbox(null)}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 grow-from-click"
+                    onClick={close}
+                    className={`fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 ${canMorph() ? '' : 'grow-from-click'}`}
                 >
                     <button
                         type="button"
-                        onClick={() => setLightbox(null)}
+                        onClick={(e) => { e.stopPropagation(); close(); }}
                         aria-label="Lukk"
                         className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white text-2xl leading-none hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
@@ -348,11 +348,13 @@ const Defang = () => {
                         className="flex max-h-full flex-col items-center gap-3"
                     >
                         <img
+                            data-zoomed
                             src={`${SHOT_BASE}/${lightbox.file}`}
                             alt={`Defang: ${lightbox.title}`}
                             className="max-h-[80vh] w-auto rounded-lg border-4 border-black shadow-2xl dark:hidden"
                         />
                         <img
+                            data-zoomed
                             src={`${SHOT_BASE}/${darkFileOf(lightbox)}`}
                             alt={`Defang: ${lightbox.title}`}
                             className="hidden max-h-[80vh] w-auto rounded-lg border-4 border-black shadow-2xl dark:block"

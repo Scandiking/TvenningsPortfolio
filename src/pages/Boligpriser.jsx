@@ -1,4 +1,5 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
+import { canMorph, useZoomLightbox } from '../hooks/useZoom';
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BreadcrumbItem, Breadcrumbs } from "@heroui/breadcrumbs";
@@ -190,7 +191,7 @@ function ChartFigure({ chart, onOpen, className = "" }) {
     return (
         <button
             type="button"
-            onClick={() => onOpen(chart)}
+            onClick={(e) => onOpen(chart, e.currentTarget)}
             aria-label={`Vis «${chart.title}» i fullskjerm`}
             className={`block w-full rounded-lg bg-white p-2 shadow-sm cursor-zoom-in transition-transform hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
         >
@@ -269,15 +270,14 @@ function StepCard({ step }) {
 
 const Boligpriser = () => {
     const navigate = useNavigate();
-    const [lightbox, setLightbox] = useState(null);
-    const close = () => setLightbox(null);
+    const [lightbox, show, close] = useZoomLightbox();
     useBackToClose(lightbox !== null, close);
     const swipe = useSwipeToClose(close);
 
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
         if (!lightbox) return;
-        const onKey = (e) => e.key === "Escape" && setLightbox(null);
+        const onKey = (e) => e.key === "Escape" && close();
         window.addEventListener("keydown", onKey);
         const prevOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
@@ -358,7 +358,7 @@ const Boligpriser = () => {
                                     </div>
                                 </div>
                                 <figure className="flex flex-col gap-2">
-                                    <ChartFigure chart={CLUSTER_MAP} onOpen={setLightbox} />
+                                    <ChartFigure chart={CLUSTER_MAP} onOpen={show} />
                                     <figcaption className="text-xs text-default-500 text-center">{CLUSTER_MAP.caption}</figcaption>
                                 </figure>
                             </CardBody>
@@ -419,7 +419,7 @@ const Boligpriser = () => {
                         {FINDINGS.map((f) => (
                             <Card key={f.file}>
                                 <CardBody className="gap-3">
-                                    <ChartFigure chart={f} onOpen={setLightbox} />
+                                    <ChartFigure chart={f} onOpen={show} />
                                     <div>
                                         <h3 className="text-lg font-semibold text-foreground">{f.title}</h3>
                                         <p className="text-sm text-default-600">{f.caption}</p>
@@ -592,12 +592,12 @@ const Boligpriser = () => {
                     role="dialog"
                     aria-modal="true"
                     aria-label={lightbox.title}
-                    onClick={() => setLightbox(null)}
-                    className="grow-from-click fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
+                    onClick={close}
+                    className={`${canMorph() ? '' : 'grow-from-click'} fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4`}
                 >
                     <button
                         type="button"
-                        onClick={() => setLightbox(null)}
+                        onClick={(e) => { e.stopPropagation(); close(); }}
                         aria-label="Lukk"
                         className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
@@ -607,6 +607,7 @@ const Boligpriser = () => {
                     </button>
                     <figure onClick={(e) => e.stopPropagation()} className="flex max-h-full flex-col items-center gap-3">
                         <img
+                            data-zoomed
                             src={`${IMG_BASE}/${lightbox.file}`}
                             alt={lightbox.title}
                             className="max-h-[80vh] w-auto max-w-full rounded-lg bg-white p-2 shadow-2xl"

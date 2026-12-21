@@ -1,8 +1,29 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import ShimmerImage from '../components/ShimmerImage';
+
+// Bildet øverst på kortet er også en lenke. Med `shared` vokser det over i prosjektsiden.
+function CardImage({ slug, alt, to, href, shared }) {
+    const picture = (
+        <div data-shared={shared} className="aspect-video overflow-hidden bg-content2">
+            <ShimmerImage
+                shared={shared}
+                src={`${process.env.PUBLIC_URL}/images/cards/${slug}.webp`}
+                alt={alt}
+                className="w-full h-full object-cover"
+            />
+        </div>
+    );
+    return to
+        ? <Link to={to} className="block">{picture}</Link>
+        : <a href={href} target="_blank" rel="noopener noreferrer" className="block">{picture}</a>;
+}
 
 function Projects() {
+    // Ved bildeovergang må kortene stå i ro fra start, ellers lander bildet feil.
+    const [initial] = useState(() => (document.documentElement.dataset.hero ? false : { opacity: 0, y: 20 }));
+
     return (
         <div className="container mx-auto px-4 py-8">
             <h1 className="text-3xl font-medium text-foreground mb-2">Prosjekter</h1>
@@ -11,12 +32,13 @@ function Projects() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut' }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage to="/projects/defang" shared="defang" slug="defang" alt="Tre skjermer fra Defang" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Defang</h2>
                         <p className="text-default-500 text-sm">
@@ -52,12 +74,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.05 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage to="/projects/boligpriser" shared="boligpriser" slug="boligpriser" alt="Kart over California delt inn i prisregioner" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Boligpriser i California</h2>
                         <p className="text-default-500 text-sm">
@@ -93,12 +116,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.08 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage to="/projects/sjaa" shared="sjaa" slug="sjaa" alt="Hovedvinduet i videospilleren Sjå" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Sjå</h2>
                         <p className="text-default-500 text-sm">
@@ -123,12 +147,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage href="https://meloyvar.vercel.app" slug="meloyvar" alt="Meløyvær med temperatur, vind og timevarsel" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Meløyvær</h2>
                         <p className="text-default-500 text-sm">
@@ -165,12 +190,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.2 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage href="https://vekteren.vercel.app" slug="vekteren" alt="Artikkeloversikten på Vekteren" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Vekteren</h2>
                         <p className="text-default-500 text-sm">
@@ -207,12 +233,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.3 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage href="https://pkdex-omega.vercel.app/" slug="pkdex" alt="Forsiden til PKDEX" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">PKDEX</h2>
                         <p className="text-default-500 text-sm">
@@ -249,12 +276,13 @@ function Projects() {
                 </motion.div>
 
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={initial}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.4 }}
-                    className="bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
+                    className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <div className="p-6 flex flex-col gap-4 h-full">
+                <CardImage href="https://landlosen.vercel.app/" slug="landlosen" alt="Oversikt over land med flagg i Landlosen" />
+                <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Landlosen</h2>
                         <p className="text-default-500 text-sm">
