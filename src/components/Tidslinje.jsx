@@ -5,19 +5,19 @@ import React, { useState } from 'react';
 const erfaring = [
     { type: "jobb", kort: "Meløy vgs", title: "Miljøarbeider", sted: "Meløy videregående skole", fra: "2026-11", tekst: "Lærerassistent for elever med lærevansker." },
     { type: "jobb", kort: "Outlier", title: "Frilansskribent", sted: "Outlier", fra: "2024-12", til: "2026-11", tekst: "Kvalitetssikring og evaluering av svar fra store språkmodeller." },
-    { type: "jobb", kort: "Intern hos SpareBank\u00a01 Ringerike Hadeland", title: "IT-praktikant", sted: "SpareBank\u00a01 Ringerike Hadeland", fra: "2026-01", til: "2026-05", tekst: "Bestillingsløsning i Power Apps fra behovsavklaring til produksjon, Copilot-agenter for kolleger, kundeoppfølging og opplæring." },
-    { type: "studie", kort: "Bachelor i IT og informasjonssystemer", title: "Bachelor i IT og informasjonssystemer", sted: "Universitetet i Sørøst-Norge", fra: "2023-08", til: "2026-06", tekst: "Programmering, databaser, business intelligence, applikasjonsutvikling og informasjonssikkerhet." },
-    { type: "jobb", kort: "Mobilvekter, Securitas", title: "Mobilvekter", sted: "Securitas Norge", fra: "2022-04", til: "2022-10", tekst: "Mobil- og beredskapsvakt i Bodø med selvstendig ansvar." },
-    { type: "jobb", kort: "Trafikkdirigent, Securitas", title: "Trafikkdirigent og ledebilsjåfør", sted: "Securitas Norge", fra: "2021-08", til: "2022-04" },
-    { type: "jobb", kort: "Sommerjobb på Nasjonalbiblioteket", title: "Skanneroperatør", sted: "Nasjonalbiblioteket", fra: "2020-07", til: "2020-08", tekst: "Digitalisering av bøker og arkivmateriale for Nasjonalbibliotekets samlinger." },
-    { type: "jobb", kort: "Praksis i medieproduksjon", title: "Praksisstudent", sted: "Kameraproduksjon AS, Vestad Lighting og Infigo", fra: "2018-06", til: "2018-08" },
-    { type: "studie", kort: "Bachelor i fjernsyns- og multimedieproduksjon", title: "Bachelor i fjernsyns- og multimedieproduksjon", sted: "Universitetet i Stavanger", fra: "2016-08", til: "2019-06" },
+    { type: "jobb", kort: "Intern hos SpareBank\u00a01 Ringerike Hadeland", mobil: "SpareBank\u00a01", title: "IT-praktikant", sted: "SpareBank\u00a01 Ringerike Hadeland", fra: "2026-01", til: "2026-05", tekst: "Bestillingsløsning i Power Apps fra behovsavklaring til produksjon, Copilot-agenter for kolleger, kundeoppfølging og opplæring." },
+    { type: "studie", kort: "Bachelor i IT og informasjonssystemer", mobil: "IT-bachelor", title: "Bachelor i IT og informasjonssystemer", sted: "Universitetet i Sørøst-Norge", fra: "2023-08", til: "2026-06", tekst: "Programmering, databaser, business intelligence, applikasjonsutvikling og informasjonssikkerhet." },
+    { type: "jobb", kort: "Mobilvekter, Securitas", mobil: "Mobilvekter", title: "Mobilvekter", sted: "Securitas Norge", fra: "2022-04", til: "2022-10", tekst: "Mobil- og beredskapsvakt i Bodø med selvstendig ansvar." },
+    { type: "jobb", kort: "Trafikkdirigent, Securitas", mobil: "Trafikkdirigent", title: "Trafikkdirigent og ledebilsjåfør", sted: "Securitas Norge", fra: "2021-08", til: "2022-04" },
+    { type: "jobb", kort: "Sommerjobb på Nasjonalbiblioteket", mobil: "Nasjonalbiblioteket", title: "Skanneroperatør", sted: "Nasjonalbiblioteket", fra: "2020-07", til: "2020-08", tekst: "Digitalisering av bøker og arkivmateriale for Nasjonalbibliotekets samlinger." },
+    { type: "jobb", kort: "Praksis i medieproduksjon", mobil: "Medieproduksjon", title: "Praksisstudent", sted: "Kameraproduksjon AS, Vestad Lighting og Infigo", fra: "2018-06", til: "2018-08" },
+    { type: "studie", kort: "Bachelor i fjernsyns- og multimedieproduksjon", mobil: "TV-bachelor", title: "Bachelor i fjernsyns- og multimedieproduksjon", sted: "Universitetet i Stavanger", fra: "2016-08", til: "2019-06" },
     { type: "studie", kort: "NTNU", title: "Medievitenskap", sted: "NTNU", fra: "2015-08", til: "2016-06" },
     { type: "jobb", kort: "Coop", title: "Butikkmedarbeider", sted: "Coop", visning: "flere perioder 2014 til 2021", perioder: [["2014-08", "2015-08"], ["2017-06", "2017-08"], ["2018-03", "2018-03"], ["2019-07", "2021-07"]], tekst: "Dagligvare på Ørnes og i Meløy, med daglig kundekontakt." },
-    { type: "jobb", kort: "Teamleder, Plantasjen", title: "Teamleder", sted: "Plantasjen", fra: "2023-02", til: "2023-07", tekst: "Detaljhandel i Bodø, med daglig kundekontakt." },
+    { type: "jobb", kort: "Teamleder, Plantasjen", mobil: "Plantasjen", title: "Teamleder", sted: "Plantasjen", fra: "2023-02", til: "2023-07", tekst: "Detaljhandel i Bodø, med daglig kundekontakt." },
     { type: "jobb", kort: "Tvenningan Gård", title: "Gårdsarbeider", sted: "Tvenningan Gård", visning: "Somrene 2012, 2013 og 2016", perioder: [2012, 2013, 2016].map((år) => [`${år}-06`, `${år}-08`]) },
     { type: "jobb", kort: "UngJobb 2011", title: "UngJobb", sted: "Meløy kommune", fra: "2011-06", til: "2011-08" },
-    { type: "studie", kort: "Media og kommunikasjon, vg1-vg3", title: "Videregående, media og kommunikasjon", sted: "Bodin videregående skole", fra: "2011-08", til: "2014-06" },
+    { type: "studie", kort: "Media og kommunikasjon, vg1-vg3", mobil: "Media vg1-vg3", title: "Videregående, media og kommunikasjon", sted: "Bodin videregående skole", fra: "2011-08", til: "2014-06" },
     { type: "studie", kort: "Elektro, vg1", title: "Vg1 elektrofag", sted: "Meløy videregående skole, Glomfjord", fra: "2010-08", til: "2011-06" },
 ];
 
@@ -71,35 +71,39 @@ export default function Tidslinje() {
                                 onFocus={() => setValgt(e)}
                                 onClick={() => setValgt(e)}
                                 aria-label={`${navn[e.type]}: ${e.title}, ${e.sted}, ${periodeTekst(e)}`}
-                                className={`relative block w-full h-10 md:h-7 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${valgt === e ? "bg-content2" : ""}`}
+                                className={`relative block w-full h-7 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${valgt === e ? "bg-content2" : ""}`}
                             >
-                                {perioder.map(([fra, til]) => (
-                                    <span
-                                        key={fra}
-                                        className={`absolute bottom-1 md:bottom-auto md:top-2 h-3 rounded-sm ${farge[e.type]}`}
-                                        style={{ left: `${pos(fra)}%`, width: `${pos(til, 1) - pos(fra)}%` }}
-                                    />
-                                ))}
-                                <span
-                                    className={`md:hidden absolute inset-x-0 top-0.5 whitespace-nowrap text-xs text-default-600 ${foran ? "text-right" : "text-left"}`}
-                                >
-                                    {e.kort}
+                                {/* Mobil: navnene i egen kolonne til venstre. */}
+                                <span className="md:hidden absolute left-0 top-1/2 -translate-y-1/2 w-32 truncate text-left text-xs text-default-600">
+                                    {e.mobil ?? e.kort}
                                 </span>
-                                <span
-                                    className="hidden md:block absolute top-1/2 -translate-y-1/2 whitespace-nowrap px-2 text-xs text-default-600"
-                                    style={foran ? { right: `${100 - venstre}%` } : { left: `${høyre}%` }}
-                                >
-                                    {e.kort}
+                                <span className="absolute inset-y-0 right-0 left-32 md:left-0">
+                                    {perioder.map(([fra, til]) => (
+                                        <span
+                                            key={fra}
+                                            className={`absolute top-2 h-3 rounded-sm ${farge[e.type]}`}
+                                            style={{ left: `${pos(fra)}%`, width: `${pos(til, 1) - pos(fra)}%` }}
+                                        />
+                                    ))}
+                                    <span
+                                        className="hidden md:block absolute top-1/2 -translate-y-1/2 whitespace-nowrap px-2 text-xs text-default-600"
+                                        style={foran ? { right: `${100 - venstre}%` } : { left: `${høyre}%` }}
+                                    >
+                                        {e.kort}
+                                    </span>
                                 </span>
                             </button>
                         </li>
                     );
                 })}
             </ol>
-            <div aria-hidden="true" className="relative mt-1 h-5 border-t border-default-200 text-xs text-default-400">
-                {merker.map((år) => (
-                    <span key={år} className="absolute top-1" style={{ left: `${((år - START) / (SLUTT - START)) * 100}%` }}>{år}</span>
-                ))}
+            <div aria-hidden="true" className="mt-1 pl-32 md:pl-0 border-t border-default-200 text-xs text-default-400">
+                <div className="relative h-5">
+                    {merker.map((år, i) => (
+                        // På smale skjermer vises bare annethvert årstall.
+                        <span key={år} className={`absolute top-1 ${i % 2 ? "hidden md:inline" : ""}`} style={{ left: `${((år - START) / (SLUTT - START)) * 100}%` }}>{år}</span>
+                    ))}
+                </div>
             </div>
             {/* Fast minstehøyde så siden ikke hopper når man går fra stolpe til stolpe. */}
             <div aria-live="polite" className="mt-4 min-h-[6.5rem] sm:min-h-[4rem] text-sm">
