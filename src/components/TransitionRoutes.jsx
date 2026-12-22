@@ -34,6 +34,8 @@ function TransitionRoutes({ children }) {
             if (hero) {
                 const top = into ? 0 : scrolled.current[location.pathname] || 0;
                 window.scrollTo({ top, behavior: 'instant' });
+            } else if (location.state?.top) {
+                window.scrollTo({ top: 0, behavior: 'instant' });
             }
         };
         if (!document.startViewTransition) {
