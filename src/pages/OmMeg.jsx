@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Breadcrumbs, BreadcrumbItem } from "@heroui/breadcrumbs";
 import AnimatedPage from '../components/AnimatedPage';
 import PortraitCard from '../components/PortraitCard';
+import Tidslinje from '../components/Tidslinje';
 
 const imgBase = `${process.env.PUBLIC_URL}/images/om-meg`;
 const portrait = `${imgBase}/portrett.jpg`;
@@ -225,7 +226,11 @@ function OmMeg() {
                     </div>
                 </div>
             </div>
-            
+
+            <div className="bg-content1 rounded-xl shadow-sm p-6 mb-6">
+                <h2 className="text-2xl font-medium text-foreground mb-4">Studier og arbeid</h2>
+                <Tidslinje />
+            </div>
 
             <div className="bg-content1 rounded-xl shadow-sm p-6 mb-6">
                 <h2 className="text-2xl font-medium text-foreground mb-4">Styrker og eksempler</h2>
