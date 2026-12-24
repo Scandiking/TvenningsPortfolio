@@ -1,5 +1,5 @@
 import { useBackToClose, useSwipeToClose } from '../hooks/useOverlay';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { canMorph, morph } from '../hooks/useZoom';
 import { Link, useNavigate } from 'react-router-dom';
 import { Breadcrumbs, BreadcrumbItem } from "@heroui/breadcrumbs";
@@ -27,6 +27,9 @@ const fritid = [
     { file: "sommerkveld", caption: "Sommerkveld" },
     { file: "sommertur", caption: "Sommertur i skogen" },
 ];
+
+const PER_SIDE = 4;
+const sider = Array.from({ length: Math.ceil(fritid.length / PER_SIDE) }, (_, i) => i);
 
 const fullSrc = (i) => (i === "banner" ? banner : `${imgBase}/fritid/${fritid[i].file}.webp`);
 const linkClass = "text-primary underline underline-offset-2 hover:opacity-80";
@@ -144,6 +147,9 @@ const sertifiseringer = [
 function OmMeg() {
     const navigate = useNavigate();
     const [open, setOpen] = useState(null); // indeks i fritid, "banner" eller null
+    const karusell = useRef(null);
+    const [side, setSide] = useState(0);
+    const blaTil = (n) => karusell.current.scrollTo({ left: n * karusell.current.clientWidth });
     const thumb = (i) => document.querySelector(`[data-zoom="${i}"]`);
     const show = async (i) => {
         // Storbildet må være lastet før overgangen, ellers vokser det fram tomt.
@@ -307,26 +313,58 @@ function OmMeg() {
                 <p className="font-body text-default-600 mb-4">
                     Jeg går tur i all slags vær og til alle årstider. Mobilen blir gjerne igjen hjemme, men Garmin-klokka er alltid med, for en tur som ikke er logget har liksom ikke skjedd. Det er der jeg lader batteriene.
                 </p>
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                    {fritid.map((b, i) => (
+                {/* Sidene ligger etter hverandre, så man kan sveipe og alle bildene finnes for zoom-overgangen. */}
+                <div
+                    ref={karusell}
+                    onScroll={(e) => setSide(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+                    className="-mx-1 flex overflow-x-auto snap-x snap-mandatory motion-safe:scroll-smooth [scrollbar-width:none]"
+                >
+                    {sider.map((n) => (
+                        <div key={n} className="grid w-full shrink-0 snap-start content-start grid-cols-2 sm:grid-cols-4 gap-3 p-1">
+                            {fritid.slice(n * PER_SIDE, (n + 1) * PER_SIDE).map((b, j) => {
+                                const i = n * PER_SIDE + j;
+                                return (
+                                    <button
+                                        key={b.file}
+                                        type="button"
+                                        data-zoom={i}
+                                        onClick={() => show(i)}
+                                        className="group relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    >
+                                        <img
+                                            src={`${imgBase}/fritid/${b.file}-thumb.jpg`}
+                                            alt={b.caption}
+                                            loading="lazy"
+                                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                        />
+                                        <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-left text-xs font-medium text-white">
+                                            {b.caption}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    ))}
+                </div>
+                <div className="mt-3 flex items-center justify-center gap-4">
+                    {[
+                        { label: "Forrige bilder", step: -1, d: "M15 6l-6 6 6 6" },
+                        { label: "Neste bilder", step: 1, d: "M9 6l6 6-6 6" },
+                    ].map(({ label, step, d }) => (
                         <button
-                            key={b.file}
+                            key={label}
                             type="button"
-                            data-zoom={i}
-                            onClick={() => show(i)}
-                            className="group relative aspect-square overflow-hidden rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                            aria-label={label}
+                            disabled={side + step < 0 || side + step >= sider.length}
+                            onClick={() => blaTil(side + step)}
+                            className={`flex h-10 w-10 items-center justify-center rounded-full bg-content2 text-foreground hover:bg-content3 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${step < 0 ? "order-1" : "order-3"}`}
                         >
-                            <img
-                                src={`${imgBase}/fritid/${b.file}-thumb.jpg`}
-                                alt={b.caption}
-                                loading="lazy"
-                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
-                            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-2 pb-2 pt-6 text-left text-xs font-medium text-white">
-                                {b.caption}
-                            </span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+                                <path d={d} />
+                            </svg>
                         </button>
                     ))}
+                    <span className="order-2 text-sm tabular-nums text-default-500">{side + 1} / {sider.length}</span>
                 </div>
             </div>
 

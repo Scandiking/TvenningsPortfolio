@@ -118,8 +118,10 @@ function AppContent() {
     },
   ]
 
-  // Hurtigmenyen. Emner uten egen side er utelatt.
+  // Disse har ingen egen side, og får derfor ingen lenke.
   const withoutPage = ["int3002", "sss3000r", "inf2020"];
+
+  // Hurtigmenyen. Emner uten egen side er utelatt.
   const courses = new Map(semesterData.flatMap((s) => s.courses)
       .filter((c) => !withoutPage.includes(c.id))
       .map((c) => [c.path, { path: c.path, label: `${c.id.toUpperCase()} ${c.title}` }]));
@@ -243,7 +245,9 @@ function AppContent() {
                                     content: "pl-4 flex flex-col space-y-2 pb-2"
                                   }}
                               >
-                                {semester.courses.map((course) => (
+                                {semester.courses.map((course) => withoutPage.includes(course.id) ? (
+                                    <span key={course.id} className="p-2 text-default-500">{course.title}</span>
+                                ) : (
                                     <Link
                                         key={course.id}
                                         to={course.path}

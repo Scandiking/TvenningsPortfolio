@@ -130,16 +130,27 @@ html {
 }
 @keyframes grow-from-click { from { transform: scale(0.1); opacity: 0; } }
 
-/* Temabytte: ingen krysstoning, det nye temaet klippes fram som en sirkel (se ThemeSwitcher).
+/* Temabytte: ingen krysstoning, det nye temaet maskes fram som en sirkel (se ThemeSwitcher).
+   Kanten er myk, for en skarp kant som flytter seg fort ser hakkete ut.
    Kurven starter rolig og går over i jevn fart. */
 .theme-reveal::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
 .theme-reveal::view-transition-new(root) {
   mix-blend-mode: normal;
-  animation: theme-reveal 0.55s cubic-bezier(0.4, 0, 0.6, 0.6) both;
+  mask-image: radial-gradient(circle closest-side, #000 86%, rgb(0 0 0 / 0.84) 89.5%, rgb(0 0 0 / 0.5) 93%, rgb(0 0 0 / 0.16) 96.5%, transparent);
+  mask-repeat: no-repeat;
+  animation: theme-reveal 0.7s cubic-bezier(0.4, 0, 0.6, 0.6) both;
 }
+/* Masken vokser rundt knappen. Den tette delen (86 %) må til slutt nå lengste hjørne.
+   Ikke animer en @property-variabel her: Firefox oppdaterer den ikke på pseudoelementet. */
 @keyframes theme-reveal {
-  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
-  to { clip-path: circle(var(--reveal-r) at var(--reveal-x) var(--reveal-y)); }
+  from {
+    mask-size: 0px 0px;
+    mask-position: var(--reveal-x) var(--reveal-y);
+  }
+  to {
+    mask-size: calc(var(--reveal-r) * 2.33) calc(var(--reveal-r) * 2.33);
+    mask-position: calc(var(--reveal-x) - var(--reveal-r) * 1.165) calc(var(--reveal-y) - var(--reveal-r) * 1.165);
+  }
 }
 /* Fargeoverganger på enkeltelementer ville hengt igjen i gammelt tema inne i sirkelen */
 .theme-reveal *, .theme-reveal *::before, .theme-reveal *::after { transition: none !important; }
@@ -174,6 +185,53 @@ html {
   border-radius: 0.5rem;
 }
 ::view-transition-old(zoom), ::view-transition-new(zoom) { width: 100%; height: 100%; object-fit: cover; }
+
+/* Stolpene i tidslinja flytter seg mellom kompakt og full visning. De har bare navn mens man veksler. */
+[data-tidslinje] [data-stolpe] { view-transition-name: var(--stolpe); view-transition-class: stolpe; }
+::view-transition-group(*.stolpe) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+::view-transition-old(*.stolpe), ::view-transition-new(*.stolpe) { height: 100%; }
+
+/* Glimt rundt portrettet: et lys går én runde langs ringen og ender i et blink (se PortraitCard) */
+.glimmer { position: absolute; inset: -4px; pointer-events: none; }
+.glimmer-ring, .glimmer-star { position: absolute; opacity: 0; }
+.glimmer-ring {
+  inset: 0;
+  border-radius: 9999px;
+  background: conic-gradient(transparent 0 220deg, rgb(96 165 250 / 0.9) 320deg, #fff 358deg, transparent);
+  mask-image: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+}
+/* Blinket ligger på ringen 45 grader oppe til høyre, der lyset stopper */
+.glimmer-star {
+  left: calc(85% - 16px);
+  top: calc(15% - 16px);
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 4px #3b82f6);
+}
+.glimmer-star::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button:hover > .glimmer .glimmer-ring { animation: glimmer-ring 1s cubic-bezier(0.45, 0, 0.35, 1); }
+  button:hover > .glimmer .glimmer-star { animation: glimmer-star 0.6s ease-out 0.85s; }
+}
+@keyframes glimmer-ring {
+  0% { opacity: 0; transform: rotate(45deg); }
+  12%, 85% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(405deg); }
+}
+@keyframes glimmer-star {
+  0% { opacity: 0; transform: scale(0) rotate(0deg); }
+  45% { opacity: 1; transform: scale(1.2) rotate(45deg); }
+  100% { opacity: 0; transform: scale(0) rotate(90deg); }
+}
 
 /* Temaikonet strekkes og lander rundt */
 .theme-squash { animation: theme-squash 0.4s ease-out; }

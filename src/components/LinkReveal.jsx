@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
-const GROW = 0.55; // sekunder sirkelen bruker på å dekke skjermen
+const GROW = 0.7; // sekunder sirkelen bruker på å dekke skjermen
 const STAY = 0.7; // sekunder synlig fane etter åpning før teksten kommer
 
 // Ekstern lenke der en blå sirkel vokser ut fra knappen før siden åpnes i ny fane.
@@ -23,7 +23,12 @@ function LinkReveal({ href, name, image, className, children }) {
         const rect = e.currentTarget.getBoundingClientRect();
         setBlocked(false);
         setStayed(false);
-        setOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+        setOrigin({
+            x: rect.left + rect.width / 2,
+            y: rect.top + rect.height / 2,
+            // Den tette delen av masken (86 %) skal dekke hele skjermen.
+            r: Math.hypot(window.innerWidth, window.innerHeight) / 0.86,
+        });
         timer.current = setTimeout(() => {
             const tab = window.open(href, '_blank');
             if (!tab) {
@@ -79,7 +84,8 @@ function LinkReveal({ href, name, image, className, children }) {
         };
     }, [open]);
 
-    const circle = (radius) => origin && `circle(${radius} at ${origin.x}px ${origin.y}px)`;
+    // Samme myke kant som ved temabytte (se index.css).
+    const mask = origin && `radial-gradient(circle at ${origin.x}px ${origin.y}px, #000 calc(var(--r) * 0.86), rgb(0 0 0 / 0.84) calc(var(--r) * 0.895), rgb(0 0 0 / 0.5) calc(var(--r) * 0.93), rgb(0 0 0 / 0.16) calc(var(--r) * 0.965), transparent var(--r))`;
 
     return (
         <>
@@ -95,10 +101,11 @@ function LinkReveal({ href, name, image, className, children }) {
                             role="dialog"
                             aria-modal="true"
                             aria-label={`${name} åpnes i ny fane`}
-                            initial={{ clipPath: circle('0px') }}
-                            animate={{ clipPath: circle('150vmax') }}
-                            exit={{ clipPath: circle('0px') }}
-                            transition={{ duration: GROW, ease: [0.65, 0, 0.35, 1] }}
+                            initial={{ '--r': '0px' }}
+                            animate={{ '--r': `${origin.r}px` }}
+                            exit={{ '--r': '0px' }}
+                            transition={{ duration: GROW, ease: [0.4, 0, 0.6, 0.6] }}
+                            style={{ maskImage: mask, WebkitMaskImage: mask }}
                             className="fixed inset-0 z-[10000] flex items-center justify-center bg-primary text-primary-foreground p-6 text-center outline-none"
                         >
                             {stayed && (

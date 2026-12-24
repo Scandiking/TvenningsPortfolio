@@ -71,6 +71,5 @@ import CodeBlock from "../components/CodeBlock";
 
 ## Notes
 
-- `src/setupProxy.js` proxies `/notebooks` to `localhost:3000` during development — only needed for local notebook loading.
 - The `src/components/Drawer.jsx.backup` file is a renamed backup; the active drawer is inline in `App.jsx`.
 - `process.env.PUBLIC_URL` resolves to `/TvenningsPortfolio/` in production and `` (empty string) in development.

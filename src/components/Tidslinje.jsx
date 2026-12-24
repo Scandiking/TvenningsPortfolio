@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { canMorph } from '../hooks/useZoom';
 
 // Fakta fra CV og LinkedIn. Måneder skrives 'ÅÅÅÅ-MM', og `til` er siste måned (tom = pågår).
 // `perioder` brukes når noe ikke var sammenhengende, som somrene på gården.
@@ -43,8 +45,68 @@ const deler = (e) => e.perioder ?? [[e.fra, e.til]];
 // Eldste øverst, så diagrammet leses fra venstre mot høyre.
 const rader = [...erfaring].sort((a, b) => deler(a)[0][0].localeCompare(deler(b)[0][0]));
 
+// Samme navn på en stolpe i begge visningene, så den flytter seg fra den ene til den andre.
+const stolpe = (e, i) => ({ '--stolpe': `stolpe-${rader.indexOf(e)}-${i}` });
+
 export default function Tidslinje() {
     const [valgt, setValgt] = useState(null);
+    const [utvidet, setUtvidet] = useState(false);
+
+    const knappRef = useRef(null);
+
+    const veksle = () => {
+        const bytt = () => {
+            flushSync(() => setUtvidet(!utvidet));
+            // Når listen lukkes kan hele tidslinja havne over skjermkanten.
+            knappRef.current.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+        };
+        if (!canMorph()) return bytt();
+        const root = document.documentElement;
+        root.dataset.tidslinje = '';
+        const transition = document.startViewTransition(bytt);
+        transition.ready.catch(() => {});
+        transition.finished.finally(() => delete root.dataset.tidslinje);
+    };
+
+    const knapp = (
+        <button
+            ref={knappRef}
+            type="button"
+            onClick={veksle}
+            aria-expanded={utvidet}
+            className="hit-slop mt-3 text-sm font-medium text-primary hover:underline"
+        >
+            {utvidet ? "Vis mindre" : "Vis hele tidslinja"}
+        </button>
+    );
+
+    // Kompakt: ett spor for studier og ett for jobb, uten navn på stolpene.
+    if (!utvidet) {
+        return (
+            <>
+                {["studie", "jobb"].map((type) => (
+                    <div key={type} className="flex items-center h-5">
+                        <span className="w-14 shrink-0 text-xs text-default-600">{navn[type]}</span>
+                        <span className="relative flex-1 h-3">
+                            {rader.filter((e) => e.type === type).flatMap((e) => deler(e).map(([fra, til], i) => (
+                                <span
+                                    key={`${e.kort}-${fra}`}
+                                    data-stolpe
+                                    className={`absolute inset-y-0 rounded-sm ${farge[type]}`}
+                                    style={{ ...stolpe(e, i), left: `${pos(fra)}%`, width: `${pos(til, 1) - pos(fra)}%` }}
+                                />
+                            )))}
+                        </span>
+                    </div>
+                ))}
+                <div aria-hidden="true" className="flex justify-between pl-14 text-xs text-default-400">
+                    <span>{START}</span>
+                    <span>{nå.getFullYear()}</span>
+                </div>
+                {knapp}
+            </>
+        );
+    }
 
     return (
         <>
@@ -78,11 +140,12 @@ export default function Tidslinje() {
                                     {e.mobil ?? e.kort}
                                 </span>
                                 <span className="absolute inset-y-0 right-0 left-32 md:left-0">
-                                    {perioder.map(([fra, til]) => (
+                                    {perioder.map(([fra, til], i) => (
                                         <span
                                             key={fra}
+                                            data-stolpe
                                             className={`absolute top-2 h-3 rounded-sm ${farge[e.type]}`}
-                                            style={{ left: `${pos(fra)}%`, width: `${pos(til, 1) - pos(fra)}%` }}
+                                            style={{ ...stolpe(e, i), left: `${pos(fra)}%`, width: `${pos(til, 1) - pos(fra)}%` }}
                                         />
                                     ))}
                                     <span
@@ -119,6 +182,7 @@ export default function Tidslinje() {
                     <p className="text-default-500">Hold over eller trykk på en stolpe for å lese mer.</p>
                 )}
             </div>
+            {knapp}
         </>
     );
 }

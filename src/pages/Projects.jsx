@@ -286,8 +286,8 @@ function Projects() {
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Landlosen</h2>
                         <p className="text-default-500 text-sm">
-                            Prosjekt utviklet som del av en praksisprosess. Landlosen er en webapplikasjon
-                            laget for å demonstrere ferdigheter innen moderne webutvikling.
+                            Svar på case jeg fikk i forbindelse med søk på en frontend-jobb. Landlosen er en webapplikasjon
+                            laget for å demonstrere ferdigheter innen moderne webutvikling, med fokus på frontend og grafisk design.
                         </p>
                     </div>
 

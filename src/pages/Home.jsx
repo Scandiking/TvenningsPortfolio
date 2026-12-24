@@ -69,8 +69,8 @@ function Home() {
     });
 
     return (
-        <div className="container mx-auto px-4 py-8">
-            <header className="bg-content1 rounded-xl shadow-sm p-6 md:p-10 mb-10 flex flex-col md:flex-row items-center gap-8">
+        <div className="container mx-auto px-4 py-4">
+            <header className="bg-content1 rounded-xl shadow-sm p-6 mb-6 flex flex-col md:flex-row items-center gap-6">
                 <motion.div {...(portraitArrives ? {} : enter(0))} className="shrink-0">
                     <PortraitCard
                         src={`${images}/om-meg/portrett.jpg`}
@@ -79,17 +79,27 @@ function Home() {
                         title="Systemutvikler"
                         to="/om-meg"
                         shared="portrett"
+                        size="w-32 h-32 md:w-40 md:h-40 shadow-lg ring-4 ring-[#3366cc]"
+                        glimmer
                     />
                 </motion.div>
                 <div className="text-center md:text-left">
-                    <motion.h1 {...enter(0.2)} className="text-4xl md:text-5xl font-bold font-heading text-foreground mb-2">
+                    <motion.h1 {...enter(0.2)} className="text-3xl md:text-4xl font-bold font-heading text-foreground mb-1">
                         Kristian Martin Tvenning
                     </motion.h1>
-                    <motion.p {...enter(0.3)} className="text-2xl text-default-600 mb-4">Systemutvikler</motion.p>
-                    <motion.p {...enter(0.4)} className="font-body text-default-500 max-w-2xl mb-6">
-                        Jeg bygger og slipper egne applikasjoner: en Android-launcher på F-Droid, en vær- og tidevannsapp i drift og en testet datapipeline i PySpark. Bachelor i IT og informasjonssystemer fra Universitetet i Sørøst-Norge. Jeg er åpen for jobb.
+                    <motion.p {...enter(0.3)} className="text-xl text-default-600 mb-2">Systemutvikler</motion.p>
+                    <motion.p {...enter(0.4)} className="font-body text-default-500 max-w-3xl mb-4">
+                        Jeg utvikler og vedlikeholder systemer. Enten det er Android-launcher på F-Droid, en vær- og tidevannsapp i drift på meløyvær.net, eller datainnsikt for forretningsapplikasjoner. Bachelor i IT og informasjonssystemer fra Universitetet i Sørøst-Norge.
                     </motion.p>
                     <motion.div {...enter(0.5)} className="flex flex-wrap justify-center md:justify-start gap-3">
+
+                      <Magnetic>
+                          <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
+                      </Magnetic>
+                      <Magnetic>
+                          <Link to="/om-meg" className={secondaryLink}>Om meg</Link>
+                      </Magnetic>
+
                         <Magnetic>
                             <LinkReveal
                                 href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773"
@@ -100,12 +110,7 @@ function Home() {
                                 Kontakt meg på LinkedIn
                             </LinkReveal>
                         </Magnetic>
-                        <Magnetic>
-                            <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className={secondaryLink}>GitHub</a>
-                        </Magnetic>
-                        <Magnetic>
-                            <Link to="/om-meg" className={secondaryLink}>Om meg</Link>
-                        </Magnetic>
+
                     </motion.div>
                 </div>
             </header>
@@ -142,6 +147,12 @@ function Home() {
                             <Link key={p.to} to={p.to} className="block h-full">{inner}</Link>
                         );
                     })}
+                </div>
+                {/* Samme knapp som nederst på prosjektsidene (se AnimatedTabs). */}
+                <div className="flex justify-end">
+                    <Link to="/projects" state={{ top: true }} className="mt-4 w-full sm:w-auto text-center px-4 py-3 rounded-lg border border-default-300 text-foreground text-sm font-medium hover:bg-content2 active:scale-[0.98] transition">
+                        Vis alle prosjekter
+                    </Link>
                 </div>
             </section>
 

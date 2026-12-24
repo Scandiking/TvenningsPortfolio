@@ -8,7 +8,7 @@ const MAX_TILT = 14; // grader
 
 // Portrett som åpnes i fullskjerm, der bildet vipper etter pekeren med et lysskjær (som et samlekort).
 // Med `to` blir navn og tittel en lenke. `shape` og `size` styrer bildet som åpner kortet.
-function PortraitCard({ src, alt, name, title, to, shared, shape = "rounded-full", size = "w-40 h-40 md:w-56 md:h-56 shadow-lg ring-4 ring-primary/30" }) {
+function PortraitCard({ src, alt, name, title, to, shared, shape = "rounded-full", size = "w-40 h-40 md:w-56 md:h-56 shadow-lg ring-4 ring-primary/30", glimmer = false }) {
     const [open, setOpen] = useState(false);
     const reduceMotion = useReducedMotion();
     const openerRef = useRef(null);
@@ -68,9 +68,15 @@ function PortraitCard({ src, alt, name, title, to, shared, shape = "rounded-full
                 type="button"
                 onClick={() => { reset(); setOpen(true); }}
                 aria-label="Vis portrettet i fullskjerm"
-                className={`block shrink-0 ${shape} cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-primary motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105`}
+                className={`relative block shrink-0 ${shape} cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-primary motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-105`}
             >
                 <img src={src} alt={alt} className={`${size} ${shape} object-cover`} />
+                {glimmer && (
+                    <span aria-hidden="true" className="glimmer">
+                        <span className="glimmer-ring" />
+                        <span className="glimmer-star" />
+                    </span>
+                )}
             </button>
 
             {open && createPortal(
