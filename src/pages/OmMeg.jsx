@@ -41,7 +41,7 @@ const styrker = [
         description: (
             <>
                 <Link to="/projects/defang" className={linkClass}>Defang</Link> (Android-launcher publisert på F-Droid) og{" "}
-                <a href="https://meloyvar.vercel.app" target="_blank" rel="noopener noreferrer" className={linkClass}>Meløyvær</a>{" "}
+                <a href="https://meløyvær.net" target="_blank" rel="noopener noreferrer" className={linkClass}>Meløyvær</a>{" "}
                 (vær- og tidevannsapp i drift) er begge utviklet, publisert og vedlikeholdt alene. Helt fra idé, via arkitektur, til noe andre faktisk bruker.
             </>
         ),
@@ -374,7 +374,7 @@ function OmMeg() {
                     <a href="https://github.com/Scandiking" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-content2 rounded-lg text-sm font-medium text-foreground hover:bg-content3 transition-colors">GitHub</a>
                     <a href="https://www.linkedin.com/in/kristian-martin-tvenning-77475773" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-content2 rounded-lg text-sm font-medium text-foreground hover:bg-content3 transition-colors">LinkedIn</a>
                     <a href="https://github.com/Scandiking/Defang" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-content2 rounded-lg text-sm font-medium text-foreground hover:bg-content3 transition-colors">Defang</a>
-                    <a href="https://meloyvar.vercel.app" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-content2 rounded-lg text-sm font-medium text-foreground hover:bg-content3 transition-colors">Meløyvær</a>
+                    <a href="https://meløyvær.net" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-content2 rounded-lg text-sm font-medium text-foreground hover:bg-content3 transition-colors">Meløyvær</a>
                 </div>
             </div>
 

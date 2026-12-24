@@ -152,7 +152,7 @@ function Projects() {
                     transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
                     className="flex flex-col overflow-hidden bg-content1 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200"
                 >
-                <CardImage href="https://meloyvar.vercel.app" slug="meloyvar" alt="Meløyvær med temperatur, vind og timevarsel" />
+                <CardImage href="https://meløyvær.net" slug="meloyvar" alt="Meløyvær med temperatur, vind og timevarsel" />
                 <div className="p-6 flex flex-col gap-4 flex-1">
                     <div>
                         <h2 className="text-xl font-semibold font-heading text-foreground mb-2">Meløyvær</h2>
@@ -164,7 +164,7 @@ function Projects() {
 
                     <div className="flex flex-wrap gap-2 mt-auto">
                         <a
-                            href="https://meloyvar.vercel.app"
+                            href="https://meløyvær.net"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-medium hover:opacity-90 transition-opacity"

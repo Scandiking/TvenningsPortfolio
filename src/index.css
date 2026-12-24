@@ -10,9 +10,9 @@ body {
 }
 
 /* A11y: default primary blue (#006FEE) only hits 3.58:1 on the dark #1E1E1E
-   ground — below WCAG AA 4.5:1 for body-size text. Lift links to a brighter
+   ground — below WCAG AA 4.5:1 for body-size text. Lift blue text to a brighter
    blue in dark mode (~5.8:1) without touching primary buttons. */
-.dark a.text-primary {
+.dark .text-primary {
   color: #4C9AFF;
 }
 

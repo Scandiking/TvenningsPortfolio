@@ -5,7 +5,12 @@ import './clickOrigin';
 import App from './App';
 import {HeroUIProvider} from "@heroui/system";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+// Oppfriskning skal åpne siden øverst, ikke der man var. Settes tilbake etter lasting,
+// så tilbake og frem i nettleseren fortsatt husker posisjonen.
+window.addEventListener('beforeunload', () => { window.history.scrollRestoration = 'manual'; });
+window.addEventListener('load', () => setTimeout(() => { window.history.scrollRestoration = 'auto'; }));
+
+const root =ReactDOM.createRoot(document.getElementById('root'));
 root.render(
     <React.StrictMode>
         <HeroUIProvider>

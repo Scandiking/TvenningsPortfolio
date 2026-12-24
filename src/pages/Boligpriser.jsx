@@ -7,6 +7,7 @@ import { Tab } from "@heroui/tabs";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import ProjectHero from '../components/ProjectHero';
 import AnimatedPage from "../components/AnimatedPage";
+import GitHubPeek from '../components/GitHubPeek';
 import AnimatedTabs from "../components/AnimatedTabs";
 
 // Grafer generert av selve pipelinen (output/figures/ i pyspark-california-housing),
@@ -274,6 +275,11 @@ const Boligpriser = () => {
     useBackToClose(lightbox !== null, close);
     const swipe = useSwipeToClose(close);
 
+    // Storbildet er en annen fil enn toppbildet, så hent det før noen klikker.
+    useEffect(() => {
+        new Image().src = `${IMG_BASE}/${CLUSTER_MAP.file}`;
+    }, []);
+
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
         if (!lightbox) return;
@@ -299,33 +305,44 @@ const Boligpriser = () => {
                 </Breadcrumbs>
             </div>
 
-            <ProjectHero slug="boligpriser" alt="Kart over California delt inn i prisregioner" />
+            {/* Bildet øverst på mobil, til høyre for teksten på PC. */}
+            <div className="grid gap-x-8 lg:grid-cols-2 lg:items-center mb-8">
+                <div className="lg:order-2">
+                    <figure className="mb-5 lg:mb-0">
+                        <ProjectHero slug="boligpriser" alt="Kart over California delt inn i prisregioner" onZoom={(button) => show(CLUSTER_MAP, button)} />
+                        <figcaption className="max-w-3xl text-xs text-default-500 text-center">{CLUSTER_MAP.caption}</figcaption>
+                    </figure>
+                </div>
+                <div>
+                    {/* TITTEL + INGRESS */}
+                    <h1 className="text-3xl font-bold mb-2">Boligpriser i California: hva styrer prisen?</h1>
+                    <p className="text-default-500 max-w-3xl mb-10">
+                        Jeg tok boligdata for 20 640 områder i California og ryddet opp i dem: fylte inn tall som manglet
+                        og fjernet rader som ikke ga mening. Deretter lot jeg datamaskinen finne ut hva som driver prisene,
+                        og hvilke områder som hører sammen. Alt er bygget med verktøy laget for datamengder som er for
+                        store for én datamaskin.
+                    </p>
 
-            {/* TITTEL + INGRESS */}
-            <h1 className="text-3xl font-bold mb-2">Boligpriser i California: hva styrer prisen?</h1>
-            <p className="text-default-500 max-w-3xl mb-5">
-                Jeg tok boligdata for 20 640 områder i California og ryddet opp i dem: fylte inn tall som manglet
-                og fjernet rader som ikke ga mening. Deretter lot jeg datamaskinen finne ut hva som driver prisene,
-                og hvilke områder som hører sammen. Alt er bygget med verktøy laget for datamengder som er for
-                store for én datamaskin.
-            </p>
-
-            {/* LENKER */}
-            <div className="flex flex-wrap gap-2 mb-8">
-                <a
-                    href={REPO}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-default-300 text-foreground text-sm font-medium hover:bg-content2 transition-colors"
-                >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
-                        <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clipRule="evenodd" />
-                    </svg>
-                    Se kode på GitHub
-                </a>
-                <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
-                    Python, PySpark, MLlib, MIT
-                </span>
+                    {/* LENKER */}
+                    <div className="flex flex-wrap gap-2">
+                        <GitHubPeek>
+                            <a
+                                href={REPO}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-default-300 text-foreground bg-background text-sm font-medium hover:bg-content2 transition-colors"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                                    <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clipRule="evenodd" />
+                                </svg>
+                                Se kode på GitHub
+                            </a>
+                        </GitHubPeek>
+                        <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
+                            Python, PySpark, MLlib, MIT
+                        </span>
+                    </div>
+                </div>
             </div>
 
             {/* FANER */}
@@ -335,32 +352,26 @@ const Boligpriser = () => {
                 <Tab key="oversikt" title="Oversikt">
                     <div className="flex flex-col gap-4">
                         <Card>
-                            <CardBody className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
-                                <div className="flex flex-col gap-4 leading-relaxed">
-                                    <div>
-                                        <h2 className="text-xl font-semibold mb-2">Kort fortalt</h2>
-                                        <p className="text-default-600">
-                                            Datasettet beskriver boligene i hele California, fordelt på 20 640 små områder fra
-                                            folketellingen i 1990. Hvert område har vanligvis mellom 600 og 3 000 innbyggere.
-                                            For hvert område finnes boligpris, inntekt, antall rom og beliggenhet.
-                                        </p>
-                                        <p className="text-default-600 mt-2">
-                                            Programmet rydder opp i dataene, finner hva som henger sammen med prisen, og
-                                            deler delstaten inn i prisregioner helt på egen hånd.
-                                        </p>
-                                    </div>
-                                    <div>
-                                        <h2 className="text-xl font-semibold mb-2">Hvorfor er det nyttig?</h2>
-                                        <p className="text-default-600">
-                                            Det er samme oppskrift som brukes på banktransaksjoner, salgstall og sensordata:
-                                            hent, rydd, finn mønstre, og vis det frem så folk kan ta beslutninger.
-                                        </p>
-                                    </div>
+                            <CardBody className="grid grid-cols-1 lg:grid-cols-2 gap-6 leading-relaxed">
+                                <div>
+                                    <h2 className="text-xl font-semibold mb-2">Kort fortalt</h2>
+                                    <p className="text-default-600">
+                                        Datasettet beskriver boligene i hele California, fordelt på 20 640 små områder fra
+                                        folketellingen i 1990. Hvert område har vanligvis mellom 600 og 3 000 innbyggere.
+                                        For hvert område finnes boligpris, inntekt, antall rom og beliggenhet.
+                                    </p>
+                                    <p className="text-default-600 mt-2">
+                                        Programmet rydder opp i dataene, finner hva som henger sammen med prisen, og
+                                        deler delstaten inn i prisregioner helt på egen hånd.
+                                    </p>
                                 </div>
-                                <figure className="flex flex-col gap-2">
-                                    <ChartFigure chart={CLUSTER_MAP} onOpen={show} />
-                                    <figcaption className="text-xs text-default-500 text-center">{CLUSTER_MAP.caption}</figcaption>
-                                </figure>
+                                <div>
+                                    <h2 className="text-xl font-semibold mb-2">Hvorfor er det nyttig?</h2>
+                                    <p className="text-default-600">
+                                        Det er samme oppskrift som brukes på banktransaksjoner, salgstall og sensordata:
+                                        hent, rydd, finn mønstre, og vis det frem så folk kan ta beslutninger.
+                                    </p>
+                                </div>
                             </CardBody>
                         </Card>
 

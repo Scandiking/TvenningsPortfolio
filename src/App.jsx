@@ -24,6 +24,10 @@ import SIK2000 from "./pages/SIK2000.jsx";
 import BID3000 from './pages/BID3000.jsx';
 import MOB3000 from './pages/MOB3000.jsx';
 import SEL3000R from './pages/SEL3000R';
+import INT3002 from "./pages/INT3002";
+import SSS3000R from "./pages/SSS3000R";
+import INF2020 from "./pages/INF2020";
+import Karakterer from "./pages/Karakterer";
 import Projects from './pages/Projects';
 import Defang from './pages/Defang';
 import Boligpriser from './pages/Boligpriser';
@@ -118,12 +122,8 @@ function AppContent() {
     },
   ]
 
-  // Disse har ingen egen side, og får derfor ingen lenke.
-  const withoutPage = ["int3002", "sss3000r", "inf2020"];
-
-  // Hurtigmenyen. Emner uten egen side er utelatt.
+  // Hurtigmenyen.
   const courses = new Map(semesterData.flatMap((s) => s.courses)
-      .filter((c) => !withoutPage.includes(c.id))
       .map((c) => [c.path, { path: c.path, label: `${c.id.toUpperCase()} ${c.title}` }]));
   const commands = [
     { path: "/", label: "Hjem" },
@@ -133,6 +133,7 @@ function AppContent() {
     { path: "/projects/boligpriser", label: "Boligpriser i California" },
     { path: "/projects/sjaa", label: "Sjå" },
     { path: "/emner", label: "Emner" },
+    { path: "/karakterer", label: "Karakterer" },
     ...courses.values(),
     { path: "/personvern", label: "Personvern" },
     { href: "https://github.com/Scandiking", label: "GitHub (ny fane)" },
@@ -145,6 +146,7 @@ function AppContent() {
       "/": null,
       "/om-meg": "Om meg",
       "/emner": "Emner",
+      "/karakterer": "Karakterer",
       "/projects": "Prosjekter",
       "/projects/defang": "Defang",
       "/projects/boligpriser": "Boligpriser i California",
@@ -218,6 +220,14 @@ function AppContent() {
                           Emner
                         </Link>
 
+                        <Link
+                            to="/karakterer"
+                            className={`p-2 pl-9 rounded ${location.pathname === '/karakterer' ? 'bg-primary text-primary-foreground' : 'hover:bg-content2'}`}
+                            onClick={onClose}
+                        >
+                          Karakterer
+                        </Link>
+
                         <Accordion
                             selectedKeys={openSemester ? [openSemester] : []}
                             onSelectionChange={(keys) => {
@@ -245,9 +255,7 @@ function AppContent() {
                                     content: "pl-4 flex flex-col space-y-2 pb-2"
                                   }}
                               >
-                                {semester.courses.map((course) => withoutPage.includes(course.id) ? (
-                                    <span key={course.id} className="p-2 text-default-500">{course.title}</span>
-                                ) : (
+                                {semester.courses.map((course) => (
                                     <Link
                                         key={course.id}
                                         to={course.path}
@@ -319,6 +327,7 @@ function AppContent() {
           <Route path="/" element={<Home />} />
           <Route path="/om-meg" element={<OmMeg />} />
           <Route path="/emner" element={<Emner />} />
+          <Route path="/karakterer" element={<Karakterer />} />
           <Route path="/emner/prg1000" element={<PRG1000 />}/>
           <Route path="/emner/dat1000" element={<DAT1000 />}/>
           <Route path="/emner/web1100" element={<WEB1100 />}/>
@@ -338,6 +347,9 @@ function AppContent() {
           <Route path="/emner/bid3000" element={<BID3000 />} />
           <Route path="/emner/mob3000" element={<MOB3000 />} />
           <Route path="/emner/sel3000r" element={<SEL3000R />} />
+          <Route path="/emner/int3002" element={<INT3002 />} />
+          <Route path="/emner/sss3000r" element={<SSS3000R />} />
+          <Route path="/emner/inf2020" element={<INF2020 />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/defang" element={<Defang />} />
           <Route path="/projects/boligpriser" element={<Boligpriser />} />

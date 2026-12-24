@@ -173,6 +173,11 @@ const Sjaa = () => {
     useBackToClose(lightbox !== null, close);
     const swipe = useSwipeToClose(close);
 
+    // Storbildet er en annen fil enn toppbildet, så hent det før noen klikker.
+    useEffect(() => {
+        new Image().src = `${IMG_BASE}/${HERO.file}`;
+    }, []);
+
     // Lukk med Escape og lås scrolling mens modalen er åpen.
     useEffect(() => {
         if (!lightbox) return;
@@ -198,20 +203,31 @@ const Sjaa = () => {
                 </Breadcrumbs>
             </div>
 
-            <ProjectHero slug="sjaa" alt="Hovedvinduet i videospilleren Sjå" />
+            {/* Bildet øverst på mobil, til høyre for teksten på PC. */}
+            <div className="grid gap-x-8 lg:grid-cols-2 lg:items-center mb-8">
+                <div className="lg:order-2">
+                    <figure className="mb-5 lg:mb-0">
+                        <ProjectHero slug="sjaa" alt="Hovedvinduet i videospilleren Sjå" onZoom={(button) => show(HERO, button)} />
+                        <div className="max-w-3xl text-center">
+                            <Credit />
+                        </div>
+                    </figure>
+                </div>
+                <div>
+                    {/* TITTEL + INGRESS */}
+                    <h1 className="text-3xl font-bold mb-2">Sjå: en lett videospiller for Windows</h1>
+                    <p className="text-default-500 max-w-3xl mb-5">
+                        Sjå spiller av video- og lydfiler fra din egen PC. Oppsettet er kjent fra VLC, men i en mørkere og
+                        ryddigere drakt. Den er laget for å styres med tastaturet, og har gode verktøy for undertekster.
+                        Bygget i Python med PyQt6, med mpv som avspillingsmotor.
+                    </p>
 
-            {/* TITTEL + INGRESS */}
-            <h1 className="text-3xl font-bold mb-2">Sjå: en lett videospiller for Windows</h1>
-            <p className="text-default-500 max-w-3xl mb-5">
-                Sjå spiller av video- og lydfiler fra din egen PC. Oppsettet er kjent fra VLC, men i en mørkere og
-                ryddigere drakt. Den er laget for å styres med tastaturet, og har gode verktøy for undertekster.
-                Bygget i Python med PyQt6, med mpv som avspillingsmotor.
-            </p>
-
-            <div className="flex flex-wrap gap-2 mb-8">
-                <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
-                    Python, PyQt6, libmpv, Windows
-                </span>
+                    <div className="flex flex-wrap gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-content2 text-default-600 text-xs font-medium">
+                            Python, PyQt6, libmpv, Windows
+                        </span>
+                    </div>
+                </div>
             </div>
 
             {/* FANER */}
@@ -220,12 +236,6 @@ const Sjaa = () => {
                 {/* --- OVERSIKT --- */}
                 <Tab key="oversikt" title="Oversikt">
                     <div className="flex flex-col gap-4">
-                        <Card>
-                            <CardBody className="gap-3">
-                                <Shot shot={HERO} onOpen={show} />
-                                <Credit />
-                            </CardBody>
-                        </Card>
 
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                             {STATS.map((s) => (

@@ -18,17 +18,17 @@ const featured = [
         placeholder: "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADwAQCdASoQAAkAAoBCJaQAA1Yyd9Z65AAA/vqWN7gS1xYWO8eO1Q3P3PyynAAAAAA=",
         alt: "Tre skjermer fra Defang: hjemskjerm med klokke, pause før åpning og regnestykke",
         tags: "Kotlin, Android, publisert på F-Droid",
-        description: "Android-launcher som legger inn en bevisst pause før du åpner apper som Instagram og TikTok.",
+        description: "Android-launcher som hjelper deg å redusere tid sløst på Instagram og TikTok.",
     },
     {
         title: "Meløyvær",
-        to: "https://meloyvar.vercel.app",
+        to: "https://meløyvær.net",
         external: true,
         image: `${images}/cards/meloyvar.webp`,
         placeholder: "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABwAQCdASoQAAkAAoBCJZQCdAFAAAD+918OnkynQYC9DMWTqR7HuDiMM6wAAA==",
         alt: "Meløyvær med temperatur, vind og timevarsel for Ørnes",
         tags: "TypeScript, i drift",
-        description: "Vær- og tidevannsapp med timevarsel, vind og tidevannsnivåer.",
+        description: "Se vær, vind og vannstand i en og samme app.",
     },
     {
         title: "Boligpriser i California",
@@ -118,7 +118,7 @@ function Home() {
             <section className="mb-10">
                 <div className="flex items-baseline justify-between mb-4">
                     <h2 className="text-2xl font-medium text-foreground">Utvalgte prosjekter</h2>
-                    <Link to="/projects" className="hit-slop text-sm text-primary hover:underline">Alle prosjekter</Link>
+                    <Link to="/projects" state={{ top: true }} className="hit-slop text-sm text-primary hover:underline">Alle prosjekter</Link>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -163,7 +163,7 @@ function Home() {
                     <Link to="/emner/bid3000" className="text-primary underline underline-offset-2">Business Intelligence</Link>.
                     Emnesidene viser arbeidskrav, eksamener og prosjekter.
                 </p>
-                <Link to="/emner" className="text-primary font-medium hover:underline">Se alle emner</Link>
+                <Link to="/emner" state={{ top: true }} className="text-primary font-medium hover:underline">Se alle emner</Link>
             </section>
         </div>
     );
